@@ -15,9 +15,11 @@ const secretStore={encryptionAvailable:()=>true,readObject:file=>JSON.parse(fs.r
 const voiceFactory=()=>({status:()=>({configured:false,profile:{}}),hangup:async()=>({ok:true}),stop(){}});
 const response=()=>Response.json({choices:[{message:{role:'assistant',content:'Private fixture answer'}}],usage:{prompt_tokens:1,completion_tokens:1,total_tokens:2}});
 async function fixture(fetchImpl=async()=>response()){
- const dataDir=await fsp.mkdtemp(path.join(os.tmpdir(),'stonic-audit-data-')),app=require(root+'/preview.cjs').createPreviewServer({dataDir,fetchImpl,providerSecretsStore:secretStore,voiceFactory});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+app.server.address().port;
+ const dataDir=await fsp.mkdtemp(path.join(os.tmpdir(),'stonic-audit-data-'));
+ const fixtureFetch=async(url,options={})=>{const result=await fetchImpl(url,options),request=typeof options.body==='string'?JSON.parse(options.body):{};if(request.stream!==true||!(result instanceof Response))return result;const payload=await result.json(),choice=payload.choices?.[0]||{},message=choice.message||{},delta={...message};if(Array.isArray(message.tool_calls))delta.tool_calls=message.tool_calls.map((call,index)=>({...call,index}));const chunk={choices:[{index:0,delta,finish_reason:choice.finish_reason||(message.tool_calls?.length?'tool_calls':'stop')}],...(payload.usage?{usage:payload.usage}:{})};return new Response('data: '+JSON.stringify(chunk)+'\n\ndata: [DONE]\n\n',{headers:{'Content-Type':'text/event-stream'}});};
+ const app=require(root+'/preview.cjs').createPreviewServer({dataDir,fetchImpl:fixtureFetch,providerSecretsStore:secretStore,voiceFactory});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+app.server.address().port;
  const req=async(route,body,method=body===undefined?'GET':'POST')=>{const r=await fetch(origin+'/api/'+route,{method,headers:{'Content-Type':'application/json','x-workspace-token':app.workspace.token},...(body!==undefined?{body:JSON.stringify(body)}:{})});return{status:r.status,data:await r.json()};};
- await req('settings',{baseUrl:'https://fixture.example/v1',apiKey:'fixture-only-key',model:'fixture-model'});
+ await req('features/smart/configure',{enabled:true,apiKey:'fixture-only-key',chatModel:'fixture-model'});
  return{app,dataDir,origin,req,async close(){await app.workspace.close();app.server.closeAllConnections();await new Promise(r=>app.server.close(r));await app.workspace.flush().catch(()=>{});const rel=path.relative(os.tmpdir(),dataDir);if(rel&&!rel.startsWith('..')&&!path.isAbsolute(rel))await fsp.rm(dataDir,{recursive:true,force:true,maxRetries:3});}};
 }
 async function run(){

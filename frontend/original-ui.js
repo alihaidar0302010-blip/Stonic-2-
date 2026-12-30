@@ -6,7 +6,7 @@
   const doc=targetFrame?.contentDocument;if(!doc)return null;
   let nav=doc.querySelector('.stonic-settings-nav');
   if(!nav){const ai=[...doc.querySelectorAll('button')].find(button=>button.textContent.trim()==='AI Engine');const candidate=ai?.parentElement;if(!candidate||![...candidate.querySelectorAll('button')].some(button=>button.textContent.trim()==='Profile'))return null;nav=candidate;nav.classList.add('stonic-settings-nav');}
-  for(const button of nav.querySelectorAll(':scope > button'))button.classList.add('settings-nav-entry');
+  for(const button of nav.querySelectorAll(':scope > button')){button.classList.add('settings-nav-entry');if(button.textContent.trim()==='Support')button.remove();}
   return nav;
  }
  async function openWorldView(address){
@@ -31,7 +31,7 @@
   filterSettingsNav(nav);
  }
  const advancedSettings=[
-  ['hermes','Hermes Agent','AI & VOICE'],['health','System health'],['smart','Connect your AI'],['voice','Live voice'],['voice-engine','Voice engine'],
+  ['ai-brain','AI Brain','AI & VOICE'],['voice-engine','Voice engine'],['hermes','Hermes Agent'],['health','System health'],
   ['wake','Wake word','PREFERENCES'],['awareness','Awareness'],['characters','Characters'],['lock','Face Lock'],['camera','Camera'],
   ['agents','Agents & tools','WORKSPACE & TOOLS'],['memory','Memory'],['visuals','Visual library'],['world','God’s Eye View'],['desktop','Desktop'],['integrations','Integrations'],
   ['profile','Data & backups','DATA & RECOVERY'],['guide','Setup & tutorials','HELP & SETUP']
@@ -39,13 +39,15 @@
  function addAdvancedSettingsEntries(targetFrame=frame){
   const doc=targetFrame?.contentDocument,nav=settingsNav(targetFrame);if(!doc||!nav)return;
   nav.style.overflowY='auto';nav.style.minHeight='0';
-  const aiButton=[...nav.querySelectorAll('button')].find(button=>button.textContent.trim()==='AI Engine');if(!aiButton)return;
+  const aiButton=[...nav.querySelectorAll('button')].find(button=>['AI Engine','AI Brain'].includes(button.textContent.trim()));if(!aiButton)return;
+  if(aiButton.textContent.trim()==='AI Engine'){const walker=doc.createTreeWalker(aiButton,4);let textNode;while((textNode=walker.nextNode()))if(textNode.nodeValue.includes('AI Engine')){textNode.nodeValue=textNode.nodeValue.replace('AI Engine','AI Brain');break;}}
   const template=aiButton.closest('.settings-nav-entry')||aiButton;
+  template.dataset.stonicAdvancedEntry='ai-brain';
   let lastGroup='';
   for(const [id,label,group] of advancedSettings){
    const listed=[...nav.querySelectorAll('button')].find(button=>button.textContent.trim().replace(/\s+/g,' ').toLocaleLowerCase()===label.toLocaleLowerCase());
    const customEntry=nav.querySelector('[data-stonic-advanced-entry="'+id+'"]');
-   if(listed&&!listed.closest('[data-stonic-advanced-entry]')){customEntry?.remove();if(group)lastGroup=group;continue;}
+   if(listed&&!listed.closest('[data-stonic-advanced-entry]')){if(id==='voice-engine'){(listed.closest('.settings-nav-entry')||listed).dataset.stonicAdvancedEntry=id;}else{customEntry?.remove();if(group)lastGroup=group;continue;}}
    if(customEntry)continue;
    let entry=template.cloneNode(true);
    if(entry.matches('button')){const wrapper=doc.createElement('div');wrapper.className='settings-nav-entry';wrapper.append(entry);entry=wrapper;}
@@ -53,8 +55,8 @@
    entry.dataset.stonicAdvancedEntry=id;
    const button=entry.matches('button')?entry:entry.querySelector('button');if(!button)continue;
    const neutral=[...nav.querySelectorAll(':scope > button')].find(value=>value!==aiButton);if(neutral)button.className=neutral.className;
-   button.removeAttribute('id');button.removeAttribute('aria-current');button.removeAttribute('aria-selected');button.classList.remove('active','selected','current','settings-nav-entry');button.type='button';button.setAttribute('aria-label',label);button.title=label;
-   const walker=doc.createTreeWalker(button,4);let node,replaced=false;while((node=walker.nextNode()))if(node.nodeValue.trim()&&!replaced){node.nodeValue=node.nodeValue.replace('AI Engine',label);replaced=true;}
+   button.removeAttribute('id');button.removeAttribute('data-stonic-advanced-entry');button.removeAttribute('aria-current');button.removeAttribute('aria-selected');button.classList.remove('active','selected','current','settings-nav-entry');button.type='button';button.setAttribute('aria-label',label);button.title=label;
+   const walker=doc.createTreeWalker(button,4);let node,replaced=false;while((node=walker.nextNode()))if(node.nodeValue.trim()&&!replaced){node.nodeValue=node.nodeValue.replace(/AI (?:Engine|Brain)/,label);replaced=true;}
    if(!replaced)button.append(doc.createTextNode(label));
    if(group&&group!==lastGroup){const heading=doc.createElement('div');heading.className='settings-nav-group-label';heading.textContent=group;entry.prepend(heading);lastGroup=group;}
    nav.append(entry);
@@ -107,8 +109,8 @@
    if(targetFrame===workspaceFrame||activeScreen==='settings'){stonicFeatures.closeInline();removeInlineSettingsHost(targetFrame);}return;
   }
   if(event.data?.type==='stonic-original-advanced'){
-   const section=event.data.section;
-   if(!['smart','remote','voice','voice-engine','hermes','health','wake','world','lock','camera','agents','guide','characters','awareness','memory','visuals','desktop','integrations','profile','subscription','support'].includes(section))return;
+   const section=({smart:'ai-brain',voice:'voice-engine'})[event.data.section]||event.data.section;
+   if(!['ai-brain','remote','voice-engine','hermes','health','wake','world','lock','camera','agents','guide','characters','awareness','memory','visuals','desktop','integrations','profile','subscription'].includes(section))return;
    const settingsFrame=event.source===workspaceFrame?.contentWindow&&workspaceFrame?.contentDocument?.querySelector('.stonic-settings-nav')?workspaceFrame:activeScreen==='settings'&&event.source===frame?.contentWindow?frame:null;
    if(settingsFrame){const host=inlineSettingsHost(settingsFrame);if(!host){toast('Could not find the Settings content panel. Close and reopen Settings, then try again.');return;}void stonicFeatures.renderInline(section,host);return;}
    close();void stonicFeatures.open(section);

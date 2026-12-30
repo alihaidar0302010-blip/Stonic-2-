@@ -29,16 +29,16 @@ function createOriginalUi(root){
   source=replaceOnce(source,'await kee(w)','await window.__originalBridge.stopWork(w)');
   source=replaceOnce(source,'await lRe()','await window.__originalBridge.stopWork()');
   source=replaceOnce(source,'rUe=Pc[h0(520)](iUe)','rUe=Pc[h0(520)](LocalOriginalMessage)');
-  source=replaceOnce(source,'onOpenBetaSettings:()=>{y(),z(!0)},betaSettingsReady:!!X?.[v(173)]','onOpenBetaSettings:()=>{y();window.__originalBridge.screen("voice-settings")},betaSettingsReady:true');
+  source=replaceOnce(source,'onOpenBetaSettings:()=>{y(),z(!0)},betaSettingsReady:!!X?.[v(173)]','onOpenBetaSettings:()=>{y();window.__originalBridge.advanced("voice-engine")},betaSettingsReady:true');
   // Only the isolated settings component uses the independent application's engine state.
   source=replaceOnce(source,'{license:I0,engine:Ue}=EHe()','{license:I0,engine:Ue}={license:{byok:false},engine:"byok"}');
   source=replaceOnce(source,'c({gemini:!!H[0],openrouter:!!H[1]})','c({gemini:!!H[0]||window.__originalBridge.data.smart.gemini.configured,openrouter:!!H[1]||window.__originalBridge.data.computer.configured})');
   source=replaceOnce(source,'LHe=(x,t,e)=>x===La(251)?RHe(t):vHe(t,{probe:e})','LHe=(x,t,e)=>window.__originalBridge.validateKey(x,t,e)');
   source=replaceOnce(source,'L=Op(),z=p.useRef(!1)','L=false,z=p.useRef(!1)');
   source=replaceOnce(source,'x0=()=>{Ge(),t(),r4e()}','x0=()=>{Ge();window.__originalBridge.screen("characters")}');
-  source=replaceOnce(source,'onClick:We,className:','onClick:We,disabled:!v,title:"Manage your Gemini connection under AI Engine",className:');
+  source=replaceOnce(source,'onClick:We,className:','onClick:We,disabled:!v,title:"Manage your Gemini connection under AI Brain",className:');
   source=replaceOnce(source,'"Securely Authenticated"','"Local profile"');
-  source=replaceOnce(source,'A ChatGPT page opened in your browser. Enter this code there to connect.','Manage your Gemini API key under AI Engine.');
+  source=replaceOnce(source,'A ChatGPT page opened in your browser. Enter this code there to connect.','Manage your Gemini API key under AI Brain.');
   source=replaceOnce(source,'x0=We=>{const De=W;if(k){if(!F){','x0=We=>{const De=W;window.__originalBridge.setPersona(We);if(k)jq(k,We);if(k){if(!F){');
   source=replaceOnce(source,'So=async(x,t=Bx())=>{const e=n0;if(x?.[e(295)])try{await x[e(295)]("write-bootstrap-file",{filename:e(264),content:ZQ(t)})}catch(n){console[e(271)]("[Characters] SOUL.md sync failed:",n)}}','So=async(x,t=Bx())=>window.__originalBridge.applyCharacter({...t,name:YN(t.id)?.name||t.name,prompt:ZQ(t)})');
   // Preview mode is already supplied by the original. Finish its local questions at our setup handoff.
