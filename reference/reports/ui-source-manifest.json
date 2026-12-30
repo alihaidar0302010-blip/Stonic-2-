@@ -1,0 +1,1467 @@
+[
+  {
+    "path": "audio/access_granted.wav",
+    "bytes": 37594,
+    "sha256": "ee4ac42a999d94b8cfa691f8092e88c726e432bdd67f87515dd5ddfff52986f7"
+  },
+  {
+    "path": "audio/action.wav",
+    "bytes": 88908,
+    "sha256": "a254996a8d60e109bb34c14d74b2d24fea3f59eb75ff87aa256bfafb582db796"
+  },
+  {
+    "path": "audio/alert.wav",
+    "bytes": 1588748,
+    "sha256": "47ec9f4de97d6d81ddf8eb92018db7b1529d204be6000e4b5436b07f2d7d7e12"
+  },
+  {
+    "path": "audio/apperance_loading.wav",
+    "bytes": 152972,
+    "sha256": "1f60183a4f66a185bf118512c639ddffcc8bad15498e1dad104e0cc03533454d"
+  },
+  {
+    "path": "audio/button.wav",
+    "bytes": 37608,
+    "sha256": "16f46ed5019151d4087566cc2aa886c34243116d00f75954a3569d58bbf11c5b"
+  },
+  {
+    "path": "audio/hover.wav",
+    "bytes": 44116,
+    "sha256": "1e187da9a2fe0b0cc3a756b383d2d636dfa79cb0cf8393566517885d2f3931b3"
+  },
+  {
+    "path": "audio/hover_button.wav",
+    "bytes": 31244,
+    "sha256": "9df6b1e04fa857c9d803f885e97727f00d2e23db5e2916cd70a47b98f33f67f1"
+  },
+  {
+    "path": "audio/initialize.wav",
+    "bytes": 223498,
+    "sha256": "4bdbf90d2219b14eb63830730183fab3a4880db12560c1400e74dc587178478a"
+  },
+  {
+    "path": "audio/loading.wav",
+    "bytes": 356276,
+    "sha256": "f22abc80f79b7da4b93581047a99500d8b7902c6f041d6f365b29325491314ab"
+  },
+  {
+    "path": "audio/mic.wav",
+    "bytes": 140200,
+    "sha256": "7b49f1c25bcbc9326e84a86ef74fd1a26a82a8900343670fe1e4234be3384546"
+  },
+  {
+    "path": "audio/trading.wav",
+    "bytes": 197876,
+    "sha256": "c36d761da002c9a498cd80d609790e10bec280eabd58dc01040177bdfde0b98a"
+  },
+  {
+    "path": "audio/websearch.wav",
+    "bytes": 325704,
+    "sha256": "a211698b7562f50ef4ce20175c9b88b82f60457f262f50f8f55fe06a2a022b09"
+  },
+  {
+    "path": "dist/admin/index.html",
+    "bytes": 14779,
+    "sha256": "0036c582c4e8e8eda5c9df815b3d73fd04e2a91a3fdb7f1a13e68c8c87fc2217"
+  },
+  {
+    "path": "dist/assets/icons-Bs3qiIuU.js",
+    "bytes": 69305,
+    "sha256": "6bb1df32dbcc464d07a5911522933a99160a953e6f08866408b9d2c10eff1ec9"
+  },
+  {
+    "path": "dist/assets/index-Bk21F76i.css",
+    "bytes": 290235,
+    "sha256": "387a1debeeb6a93054bca5cc50c06209187284845b87426e209e9926159e5a19"
+  },
+  {
+    "path": "dist/assets/index-CerpdyQV.js",
+    "bytes": 3767131,
+    "sha256": "e6047c7da76377260fa40b677cd3247b1743c542a994c8623edc89336a4c2b32"
+  },
+  {
+    "path": "dist/assets/markdown-w0RyLiCQ.js",
+    "bytes": 157337,
+    "sha256": "e75d40a6726d3b685887b86bdf77fea9f70752c421def88a6beb463682f0cb47"
+  },
+  {
+    "path": "dist/assets/particles.worker-BuS4w4Gk.js",
+    "bytes": 10255,
+    "sha256": "36495563bf0412ddf32048ecbc56414aa221afc514c4fcfd8fc64110258934dd"
+  },
+  {
+    "path": "dist/assets/react-ClWyqJj7.js",
+    "bytes": 3892,
+    "sha256": "b70c9ab95594763d227cb8f4c150f55210965f2e7662a646bc936370919f5d2a"
+  },
+  {
+    "path": "dist/assets/ticker.worker-CVyXeOnM.js",
+    "bytes": 183,
+    "sha256": "3baae8e1f656bf7121992cfe7c3781ced0bcef7cd463b0ae173a064548a3dfdc"
+  },
+  {
+    "path": "dist/audio-processor-worklet.js",
+    "bytes": 1256,
+    "sha256": "6915e7b01d7fa5846dad6b93bcf9efa001e5f3b5466ca01600c478826f7d9d92"
+  },
+  {
+    "path": "dist/audio/01_system_boot.wav",
+    "bytes": 2238332,
+    "sha256": "8307bfdc136269090deda02e1687fea7b87607a155026a61ae2ae8312a85768f"
+  },
+  {
+    "path": "dist/audio/02_hologram_panel_open.wav",
+    "bytes": 605798,
+    "sha256": "dd3fb1bf2fecf13d351041418f3a5b35819dbbcdc49b39a4e01173297dc1ac54"
+  },
+  {
+    "path": "dist/audio/03_data_scan.wav",
+    "bytes": 811844,
+    "sha256": "711df16918909e3b8771c9a69a5ce2651940b906b8441cb62b31a8824065bde2"
+  },
+  {
+    "path": "dist/audio/04_ui_click.wav",
+    "bytes": 80198,
+    "sha256": "a446e856e8acbacb6825d8a54a6928bc47764a716ca6eaed5442ac72d286e4af"
+  },
+  {
+    "path": "dist/audio/05_access_granted.wav",
+    "bytes": 1096562,
+    "sha256": "e442819a47351b68ff9f2dca4ef500ad4ee0500d69b3cef0fb7b1dfe16781f3f"
+  },
+  {
+    "path": "dist/audio/06_soft_error.wav",
+    "bytes": 414986,
+    "sha256": "71f818640cf805f79e876fb6db67d13acc239f4f18b89328d29fe63e0c77a86a"
+  },
+  {
+    "path": "dist/audio/07_voice_ai_listening.wav",
+    "bytes": 581582,
+    "sha256": "aa0a5c4db021bc7133f386e7f5dd74be16d151b397412a6238f53403c1d58aa1"
+  },
+  {
+    "path": "dist/audio/08_ai_processing_LOOP.wav",
+    "bytes": 1152044,
+    "sha256": "e1c79cb22e2acc018ecfa7006c942d19608ea2c843cb76cebdde77a222b14a00"
+  },
+  {
+    "path": "dist/audio/09_notification.wav",
+    "bytes": 666548,
+    "sha256": "fee22a9612ff510f5a1b2d858e16b16477201886d682b7f7877248f493723d6b"
+  },
+  {
+    "path": "dist/audio/10_room_tone_ambience_LOOP.wav",
+    "bytes": 3456044,
+    "sha256": "1e8b80a97394897fcfe7cfd0fb118cfb38449345857f7cd2283f3ec148cd4253"
+  },
+  {
+    "path": "dist/audio/README.txt",
+    "bytes": 1785,
+    "sha256": "48cf0d9505215af3636a0825fbd26ee983a6c5bcdcadc5a2c96a407d9cb98f9a"
+  },
+  {
+    "path": "dist/audio/access_granted.wav",
+    "bytes": 37594,
+    "sha256": "ee4ac42a999d94b8cfa691f8092e88c726e432bdd67f87515dd5ddfff52986f7"
+  },
+  {
+    "path": "dist/audio/action.wav",
+    "bytes": 88908,
+    "sha256": "a254996a8d60e109bb34c14d74b2d24fea3f59eb75ff87aa256bfafb582db796"
+  },
+  {
+    "path": "dist/audio/alert.wav",
+    "bytes": 1588748,
+    "sha256": "47ec9f4de97d6d81ddf8eb92018db7b1529d204be6000e4b5436b07f2d7d7e12"
+  },
+  {
+    "path": "dist/audio/apperance_loading.wav",
+    "bytes": 152972,
+    "sha256": "1f60183a4f66a185bf118512c639ddffcc8bad15498e1dad104e0cc03533454d"
+  },
+  {
+    "path": "dist/audio/audio/bgm.mp3",
+    "bytes": 3513766,
+    "sha256": "f19e65aaa6cf113e4b51fe18ac23416e350c30991c3d847140032114d7a2d079"
+  },
+  {
+    "path": "dist/audio/button.wav",
+    "bytes": 37608,
+    "sha256": "16f46ed5019151d4087566cc2aa886c34243116d00f75954a3569d58bbf11c5b"
+  },
+  {
+    "path": "dist/audio/hover.wav",
+    "bytes": 44116,
+    "sha256": "1e187da9a2fe0b0cc3a756b383d2d636dfa79cb0cf8393566517885d2f3931b3"
+  },
+  {
+    "path": "dist/audio/hover_button.wav",
+    "bytes": 31244,
+    "sha256": "9df6b1e04fa857c9d803f885e97727f00d2e23db5e2916cd70a47b98f33f67f1"
+  },
+  {
+    "path": "dist/audio/initialize.wav",
+    "bytes": 223498,
+    "sha256": "4bdbf90d2219b14eb63830730183fab3a4880db12560c1400e74dc587178478a"
+  },
+  {
+    "path": "dist/audio/loading.wav",
+    "bytes": 356276,
+    "sha256": "f22abc80f79b7da4b93581047a99500d8b7902c6f041d6f365b29325491314ab"
+  },
+  {
+    "path": "dist/audio/mic.wav",
+    "bytes": 140200,
+    "sha256": "7b49f1c25bcbc9326e84a86ef74fd1a26a82a8900343670fe1e4234be3384546"
+  },
+  {
+    "path": "dist/audio/trading.wav",
+    "bytes": 197876,
+    "sha256": "c36d761da002c9a498cd80d609790e10bec280eabd58dc01040177bdfde0b98a"
+  },
+  {
+    "path": "dist/audio/websearch.wav",
+    "bytes": 325704,
+    "sha256": "a211698b7562f50ef4ce20175c9b88b82f60457f262f50f8f55fe06a2a022b09"
+  },
+  {
+    "path": "dist/facelock/README.md",
+    "bytes": 2371,
+    "sha256": "f574e27b7d6f1a0463fe3e95f767796ea47ce890fc67b7177026b075d6ae245b"
+  },
+  {
+    "path": "dist/facelock/face_landmarker.task",
+    "bytes": 3758596,
+    "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+  },
+  {
+    "path": "dist/facelock/fonts/barlow-condensed-latin-300-normal.woff2",
+    "bytes": 21080,
+    "sha256": "8e0eaa0d5d8912e268261f0efc92dec3efb8811200ee35ac29ec757943d45d04"
+  },
+  {
+    "path": "dist/facelock/fonts/barlow-condensed-latin-400-normal.woff2",
+    "bytes": 21164,
+    "sha256": "7fff1bb22e5773f0d1a55d3093068b6dac4539e8bb3ac23fb9f0a729df2c7bb4"
+  },
+  {
+    "path": "dist/facelock/fonts/barlow-condensed-latin-500-normal.woff2",
+    "bytes": 21424,
+    "sha256": "460f141ec8f6c9a1516bfd2bd9fe71656246d7a9d04a0955faf53158d8970c4c"
+  },
+  {
+    "path": "dist/facelock/fonts/barlow-condensed-latin-600-normal.woff2",
+    "bytes": 22308,
+    "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66"
+  },
+  {
+    "path": "dist/facelock/fonts/jetbrains-mono-latin-400-normal.woff2",
+    "bytes": 21168,
+    "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb"
+  },
+  {
+    "path": "dist/facelock/fonts/jetbrains-mono-latin-500-normal.woff2",
+    "bytes": 21832,
+    "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+  },
+  {
+    "path": "dist/facelock/ort-wasm-simd-threaded.wasm",
+    "bytes": 14239897,
+    "sha256": "3398c10d07d229bd91b364548e130e0e51a8e5704b88c7c083ebbeb78842dee2"
+  },
+  {
+    "path": "dist/facelock/ort.wasm.bundle.min.js",
+    "bytes": 73054,
+    "sha256": "11e64bd8ffe11bd1a2a2f0d6275fdfbbba7262f0b76b99b53d228a8a22ef3d90"
+  },
+  {
+    "path": "dist/facelock/sface.onnx",
+    "bytes": 38696353,
+    "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79"
+  },
+  {
+    "path": "dist/index.html",
+    "bytes": 1799,
+    "sha256": "eb26064dc1b91e78b85ff1b4f8f11e1b5bbb01449ed220d30b3e0e8d32608edc"
+  },
+  {
+    "path": "dist/logo.png",
+    "bytes": 48488,
+    "sha256": "44422f5e011ab4509c419c1b744501eb9961022686a5ad9d8cbedafe72dad07f"
+  },
+  {
+    "path": "dist/logo_backup.png",
+    "bytes": 57012,
+    "sha256": "8916ab4e9a6ec0bdb633c552138026833b76345b7a3cfa22a73e928b0ef05c43"
+  },
+  {
+    "path": "dist/logo_original_backup.png",
+    "bytes": 105092,
+    "sha256": "4a047a489c69203998200d9cee749bded87830959c509333f3ce77f7acc62ec8"
+  },
+  {
+    "path": "dist/logo_withoutbackground.png",
+    "bytes": 56257,
+    "sha256": "52be886c61963dfc26289572b2592dfc62a4b418dbc165ef3d34c6d184dbac6a"
+  },
+  {
+    "path": "dist/mediapipe/gesture_recognizer.task",
+    "bytes": 8373440,
+    "sha256": "97952348cf6a6a4915c2ea1496b4b37ebabc50cbbf80571435643c455f2b0482"
+  },
+  {
+    "path": "dist/mediapipe/wasm/vision_wasm_internal.js",
+    "bytes": 330871,
+    "sha256": "cb02b4055399393acb242851e241477497b3b862d565ab6daeb40b24fe8b7712"
+  },
+  {
+    "path": "dist/mediapipe/wasm/vision_wasm_internal.wasm",
+    "bytes": 11153617,
+    "sha256": "6a5c64584c2ab61c763b6e204afbdbc7ce1caf7f5216187322bca8df94f646bc"
+  },
+  {
+    "path": "dist/mediapipe/wasm/vision_wasm_module_internal.js",
+    "bytes": 330905,
+    "sha256": "b03642e858f88a02f628ba808ea0f7c6c0036aa282164d06c3071b77239f986c"
+  },
+  {
+    "path": "dist/mediapipe/wasm/vision_wasm_module_internal.wasm",
+    "bytes": 11153641,
+    "sha256": "617b8e0248dbd27e9d7ece4218004eae4cefb499196d1bb4fa0e3fef21708756"
+  },
+  {
+    "path": "dist/mediapipe/wasm/vision_wasm_nosimd_internal.js",
+    "bytes": 330665,
+    "sha256": "a3caad71acce4a3abc4451935a33d9834b2c90dba9fd4b6f95bdb621a4db41a9"
+  },
+  {
+    "path": "dist/mediapipe/wasm/vision_wasm_nosimd_internal.wasm",
+    "bytes": 10481398,
+    "sha256": "8a3092d34c79d3f57e6ba8592105e8a90f6b07c27891ffecd14cca428bfd3e31"
+  },
+  {
+    "path": "dist/onboarding/fonts/barlow-condensed-latin-300-normal.woff2",
+    "bytes": 21080,
+    "sha256": "8e0eaa0d5d8912e268261f0efc92dec3efb8811200ee35ac29ec757943d45d04"
+  },
+  {
+    "path": "dist/onboarding/fonts/barlow-condensed-latin-400-normal.woff2",
+    "bytes": 21164,
+    "sha256": "7fff1bb22e5773f0d1a55d3093068b6dac4539e8bb3ac23fb9f0a729df2c7bb4"
+  },
+  {
+    "path": "dist/onboarding/fonts/barlow-condensed-latin-500-normal.woff2",
+    "bytes": 21424,
+    "sha256": "460f141ec8f6c9a1516bfd2bd9fe71656246d7a9d04a0955faf53158d8970c4c"
+  },
+  {
+    "path": "dist/onboarding/fonts/barlow-condensed-latin-600-normal.woff2",
+    "bytes": 22308,
+    "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66"
+  },
+  {
+    "path": "dist/onboarding/fonts/barlow-latin-400-normal.woff2",
+    "bytes": 22196,
+    "sha256": "b0a8ad37ac45f5fb22ced461576db72e44e295107aad7a9c8a7a4bad728fd03b"
+  },
+  {
+    "path": "dist/onboarding/fonts/barlow-latin-500-normal.woff2",
+    "bytes": 22008,
+    "sha256": "cd759df8ef9efc98fee14307b4eb5ba27f08b1f8f2f3ad2872432e25c89907a8"
+  },
+  {
+    "path": "dist/onboarding/fonts/barlow-latin-600-normal.woff2",
+    "bytes": 22772,
+    "sha256": "4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3"
+  },
+  {
+    "path": "dist/onboarding/fonts/jetbrains-mono-latin-400-normal.woff2",
+    "bytes": 21168,
+    "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb"
+  },
+  {
+    "path": "dist/onboarding/fonts/jetbrains-mono-latin-500-normal.woff2",
+    "bytes": 21832,
+    "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+  },
+  {
+    "path": "dist/onboarding/music/onboarding-score.mp3",
+    "bytes": 3799102,
+    "sha256": "737220a872eddd72f96f4bafc445f7cabf7b03c12261100312966add084fdc69"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-ask.mp3",
+    "bytes": 57836,
+    "sha256": "f8bc6a9b8d3ac5c9c86fa6108e4c4b98b505b398b74a9f83cee0152904b2ad81"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-awake.mp3",
+    "bytes": 36333,
+    "sha256": "5ad766e340833a057461c959a56db9a99518faddbd4292eeab23955f1f412cb8"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-calls.mp3",
+    "bytes": 34221,
+    "sha256": "2de7da8d951045bcece4441c4130e0458bde67fa4baa7c89d18dd4e3984d1084"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-contact.mp3",
+    "bytes": 115821,
+    "sha256": "9bc1dd4acae7913e53022e5ede258d9063a79ce9c12ae79928335a6cf433487c"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-name.mp3",
+    "bytes": 37293,
+    "sha256": "88a148e6c286202a3e7e3e0f0832e7ce686bb386204d78eb54f4df36fc6253f0"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-reply-alone.mp3",
+    "bytes": 56492,
+    "sha256": "c0bad3663a554e3aa1d32bb99231a656ef3e97a79260cc3026fd86967d7f3ab7"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-reply-dream.mp3",
+    "bytes": 58796,
+    "sha256": "69814b38e658fb0b228461f8fc913d494ffe2af9020b09ecab310c3c314d8a03"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-reply-heavy.mp3",
+    "bytes": 59756,
+    "sha256": "b150495a7e30919fb9caf436c72568dffeb060bc3d552255118151efcd8b18c1"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-reply-talk.mp3",
+    "bytes": 51692,
+    "sha256": "4508ce1863f24e0b49b10630cd2b9caec02673cda135f42d99ac373b90a1c752"
+  },
+  {
+    "path": "dist/onboarding/voice/female_assistant-sample.mp3",
+    "bytes": 43245,
+    "sha256": "e39b404044bfd8d32421284b7d79efaab533aa888cacf1b70e2fb58e480d25fd"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-age.mp3",
+    "bytes": 31149,
+    "sha256": "7479b1ec84d25f01cf180f4154faad22351ae025a232843958d054fadf44a2c5"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-ask.mp3",
+    "bytes": 38252,
+    "sha256": "9048bd5ee54654a3fbd690fdbd8a9852d2490f07ee3dfba57c1d307317953e25"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-awake.mp3",
+    "bytes": 46317,
+    "sha256": "40502f3f8e3921e23c891f17b32fe9e8754939fd99ee7739b7681fa20ee6913e"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-calls.mp3",
+    "bytes": 31917,
+    "sha256": "ca8edb89130f809abc8cec08bc1ff47a67104e39498d727127bf64b158704bd3"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-contact.mp3",
+    "bytes": 127533,
+    "sha256": "77f8be688314793975b7f744d7e8993a14a0e040d954721bde8527372a2ea081"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-name.mp3",
+    "bytes": 32109,
+    "sha256": "20c4802fa688349e3695b64dd300550b27d183ea7040a510c43e9f1cdd50489b"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-reply-alone.mp3",
+    "bytes": 61868,
+    "sha256": "024bd68c69a132558b6aaed5d8b765f8da9e1c61a2dcf4e3c4c1ec67c480183c"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-reply-dream.mp3",
+    "bytes": 71852,
+    "sha256": "22c5daebcec86c5320400cda5b861ee5bd242a5baa43be169653f7f61d151206"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-reply-heavy.mp3",
+    "bytes": 56876,
+    "sha256": "2846ed0f17f330db62fd4ec05fe29963f3e2668f8a01862c16fe228d94dc4692"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-reply-talk.mp3",
+    "bytes": 46700,
+    "sha256": "4af4527edbc36df4bc022335ce549ba924285b68af58006809797c0ba021a977"
+  },
+  {
+    "path": "dist/onboarding/voice/female_bestie-sample.mp3",
+    "bytes": 53229,
+    "sha256": "2c4fc7ad06203d03d7d8d1659c9dde8c983dc1db23fc06c7e0852ec7558a1b28"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-age.mp3",
+    "bytes": 71853,
+    "sha256": "c9fbe8304f18e3ded6ef168a6a33a8b2343d1fa50e83957009b76f4facb57677"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-ask.mp3",
+    "bytes": 102765,
+    "sha256": "aada70d6512c1569ce9ef3061a9a04f6dde2da19cbccfd2bde5852a15a50a4bb"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-awake.mp3",
+    "bytes": 77613,
+    "sha256": "cd35e5f74ab9557736cd9e912de0b14f9015e048c36c10550bbd974c1ba765c7"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-calls.mp3",
+    "bytes": 116205,
+    "sha256": "39587cd9933df535519b113a45c81df9d0e6ef01d8530eed952660e0d87f67c9"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-contact.mp3",
+    "bytes": 135213,
+    "sha256": "294a357eafa1fcdedc534d4669a1914f2ab534407b31bf16065fccd16cb73fcd"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-name.mp3",
+    "bytes": 71085,
+    "sha256": "138b18ac7472a666941d0ec0dbe8e43854961031c99017c1d6e262296bce446c"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-reply-alone.mp3",
+    "bytes": 82029,
+    "sha256": "bb9bcc264a5b3c43da97e55d00074180d899176f78d49c78e609b5c27840c5cd"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-reply-dream.mp3",
+    "bytes": 99501,
+    "sha256": "499a91fe4b0af658399c714068dd6550f85ec061b6468976e83249579a4406c4"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-reply-heavy.mp3",
+    "bytes": 80493,
+    "sha256": "02e4dc010e9cc7588f5da78ec02f0508977010ad1fb5c1882d62000b91ae3b25"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-reply-talk.mp3",
+    "bytes": 85101,
+    "sha256": "9a42935aab9b30598d12c4e3509efaa1f6a12dd463157b6ee0c7f069b0e6e28d"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-sample.mp3",
+    "bytes": 79725,
+    "sha256": "c60130ef12e018ea381921cc3333c8268462371a095121bb852d1c96065e6854"
+  },
+  {
+    "path": "dist/onboarding/voice/female_girlfriend-truth.mp3",
+    "bytes": 77613,
+    "sha256": "49946eff372c5000f5bbba5e00e66ca2a770e0d8160a96a5b9d91e78792fb568"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-ask.mp3",
+    "bytes": 59564,
+    "sha256": "3e52d635fff07094a9f13794b6b94dd635bcd8891051e4947f5aa02fec4178b6"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-awake.mp3",
+    "bytes": 53229,
+    "sha256": "9b5734ba381e15fbb9780cab28a6c132fd480a4aef8530e90ba48b6fbdeef59e"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-calls.mp3",
+    "bytes": 23469,
+    "sha256": "a4181544467eca8500b254c104b555dc8b24dedb6c55eb9ad3096b69e9ba8806"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-contact.mp3",
+    "bytes": 112941,
+    "sha256": "9b161f1debc12087cbac114fd45bda64216b0438e14c0954da4a4c570e38c1b5"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-name.mp3",
+    "bytes": 56493,
+    "sha256": "904f011a26fd86d71ed97408f821e6c4358b7d9d9e6d6ac8fca081b67d4628cd"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-reply-alone.mp3",
+    "bytes": 83564,
+    "sha256": "d0d959ff862c9e13ae40f43dffa01f75c0621629a5baa760b4274b7ccb48791c"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-reply-dream.mp3",
+    "bytes": 76460,
+    "sha256": "797aaf7cbebe4600fb7ddbd15746c48bebe3ef3b604cb7c7ce101f0fe30b5647"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-reply-heavy.mp3",
+    "bytes": 81644,
+    "sha256": "7318f95203acb3fe9007020ae523188d0acfc49d87b11e381279005a4bda8deb"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-reply-talk.mp3",
+    "bytes": 64940,
+    "sha256": "2478ef704bed49479b95a9bd90875daf183950099599770ce9185e86ecbcb6ff"
+  },
+  {
+    "path": "dist/onboarding/voice/female_listener-sample.mp3",
+    "bytes": 50541,
+    "sha256": "1aebdc479823e4a01bd5c6d1d37f3220fc0c6150703c8a1f942b699e48bdc244"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-age.mp3",
+    "bytes": 43245,
+    "sha256": "0865eb66c162bb7c479cf083c6b801933d5b14dc32269989b9d6b52eb5e2d412"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-ask.mp3",
+    "bytes": 48620,
+    "sha256": "8cc40436722c44cb205eed94e588232cf7a4ebee03c8bfe6fadc585e26a8e09b"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-awake.mp3",
+    "bytes": 47661,
+    "sha256": "3c69b350081ea705910031db649c31b624f23c6ab5e2ff6246b6e3e4b0f3b21e"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-calls.mp3",
+    "bytes": 44973,
+    "sha256": "f40fa6e7918e0a3fa57f7288689135dfeddb7580d389607c13faa407ebc55fbe"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-contact.mp3",
+    "bytes": 120429,
+    "sha256": "7e63638bfda7e79997a06a273e92b583d77be3d6f305a111d39afd90347d0843"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-name.mp3",
+    "bytes": 46125,
+    "sha256": "1c50b43658528866089c880683a17cddbab37e7d55a73c9e9be787a347b8091c"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-reply-alone.mp3",
+    "bytes": 67052,
+    "sha256": "47611da44daa8806e87c3c723ac07203d0e97ef50f537fb81102392a7e9ba6fe"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-reply-dream.mp3",
+    "bytes": 77036,
+    "sha256": "11bbf8850b7b40f0e83b25a72ac62627ff32f8c394e1a2aaa6e84b19b968eea3"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-reply-heavy.mp3",
+    "bytes": 64940,
+    "sha256": "c4a10ac87b65c032126d908f26dca2dc7c8adff6cc017958dd8654e51daa7e95"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-reply-talk.mp3",
+    "bytes": 59180,
+    "sha256": "5df38156472b8b038c758bfd8fc56de7f3fb365f878e8872982afb50fa5d56e6"
+  },
+  {
+    "path": "dist/onboarding/voice/female_partner-sample.mp3",
+    "bytes": 31341,
+    "sha256": "c9756ac81c6c2d0122e9f3bc2d30503fdfca27eeb6e4078c5654259fd36fd84e"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-age.mp3",
+    "bytes": 49773,
+    "sha256": "c1f19de617428f647d240147c8dcc915879f5ec4b720ca3968ec042e5fa13844"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-ask.mp3",
+    "bytes": 52844,
+    "sha256": "2a2a82c2422c18ac858b1e3aa42e4fb230b146f78eca580d0a7b3cb40101cddc"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-awake.mp3",
+    "bytes": 58029,
+    "sha256": "0073bceea7e8c74bc44786a9ceb2435476bfa43e5170d1e85f886ce78a825496"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-calls.mp3",
+    "bytes": 45549,
+    "sha256": "a2983cd2f1f7fe9eeb5fad2efabae02fc94c602789d40d98f29dd92df75bfb68"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-contact.mp3",
+    "bytes": 106413,
+    "sha256": "a5a03f5b7c3173079a51e0595742960f65daab628c8f0651222605946a8e8c1c"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-name.mp3",
+    "bytes": 42093,
+    "sha256": "7e5a0c22666f065feeb98cfb42cdfdf6d6d7e271593d478888aaa6602820d373"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-reply-alone.mp3",
+    "bytes": 62252,
+    "sha256": "828dc78e84eed5634e53cec6cdb101e53c45a63ea4dd2ab4f6bbaedf70951de7"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-reply-dream.mp3",
+    "bytes": 83564,
+    "sha256": "70a8a3b8613a05036e9c208fddc330f607ff70864f5bb77c97d0c9de62b2eae0"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-reply-heavy.mp3",
+    "bytes": 59180,
+    "sha256": "9ffee5ab9ace48389b0a1013df52271b0598b4b52874977b8eabd74e2b242641"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-reply-talk.mp3",
+    "bytes": 75308,
+    "sha256": "41490c30e0435ac116197be80e7789af1b66c5439f19e29a4b8ab8bb9a7890a6"
+  },
+  {
+    "path": "dist/onboarding/voice/male_boyfriend-sample.mp3",
+    "bytes": 48237,
+    "sha256": "d0d2c2df2147973ba3c2d15e247e9809071ba07c9867ad5a9879a5a566604f6f"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-age.mp3",
+    "bytes": 20973,
+    "sha256": "e5fcf5892241579bcbf718766edcd90261dd050d7f1f3e1834bb09d109000744"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-ask.mp3",
+    "bytes": 38828,
+    "sha256": "773692ebf764b7856857fb36df4d6fdfe7da6f528a8bb1bff8171fb3beb40134"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-awake.mp3",
+    "bytes": 37293,
+    "sha256": "d71876ba3c314c22870eb8e5051d8b9f31315cc43d5b8a78b02c9a98b0f7ffd5"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-calls.mp3",
+    "bytes": 26541,
+    "sha256": "9dce8f0dd1b5397660d6fb20b3e2769cbb2347f638b08ef646877a98d4982ee5"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-contact.mp3",
+    "bytes": 109869,
+    "sha256": "62a5a8828af7a7a11dc9dc8f22cfa63e4637653b600cee8131918fa0296565b9"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-name.mp3",
+    "bytes": 28461,
+    "sha256": "c9017ae21ba36a0f19597529dadbd18ae06e0c90ddb735f565a464fe34846eb8"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-reply-alone.mp3",
+    "bytes": 52076,
+    "sha256": "c029c4051c0cd0ab8b5da4204f46645ebb6a50cd181526e91f1a441caa3a9399"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-reply-dream.mp3",
+    "bytes": 49388,
+    "sha256": "21a3baa961ad70a2c7841e3eb1d292326fcf8339fda163c7afd92087cbec123f"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-reply-heavy.mp3",
+    "bytes": 49196,
+    "sha256": "9afc7bafba0280a3de05a924db0122460ccaab7db2bc915bc85ce7690493bc2e"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-reply-talk.mp3",
+    "bytes": 42860,
+    "sha256": "29a2ef05313d1891260c3eddfe13ccb985fd7ff5dbb9c4c14b13989d3b3a0883"
+  },
+  {
+    "path": "dist/onboarding/voice/male_bro-sample.mp3",
+    "bytes": 52653,
+    "sha256": "315f05157aa8b696d0c4ca4949cca95961b4b9177068ed2e2156797487cfc045"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-ask.mp3",
+    "bytes": 71661,
+    "sha256": "c27d39931e3553f59729a81cfff7a0c22ae3e679ad55f30d529d5561e17586af"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-awake.mp3",
+    "bytes": 84717,
+    "sha256": "ab9c58cb429eda7e0f1c62b37cdb6a4d2138c167dd53df27ff7058b6d0f4945f"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-calls.mp3",
+    "bytes": 68973,
+    "sha256": "a56ab77f4e55d17a4a84f973f837db0332e215e6b666180b0f5b11a529329b5a"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-contact.mp3",
+    "bytes": 121389,
+    "sha256": "21c31257410b6986a721738d8448076d75f883109218bad9f200e45af9afb314"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-name.mp3",
+    "bytes": 61677,
+    "sha256": "e942a554429ac9e6499acfeb38f0c7c5734381051c8702b7a76d27cfb44ca104"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-reply-alone.mp3",
+    "bytes": 92013,
+    "sha256": "ea63bda9a205498737c86a17791217076865d8de2ed6fd7223dbddc491db4969"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-reply-dream.mp3",
+    "bytes": 57453,
+    "sha256": "096acb5ccd6d6895969a822fd4c510f78d3a3d54bffc20ef1f1b0d4b9a0025fe"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-reply-heavy.mp3",
+    "bytes": 55149,
+    "sha256": "cbab882fb5ceeff0640d02b1f23e16551480b3d2bbccceafb000cd2a65f48854"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-reply-talk.mp3",
+    "bytes": 74541,
+    "sha256": "0aed1146acf4cfe2c22d378020de0d68f9259695b414360c2e1c6f76aed5cf1a"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-sample.mp3",
+    "bytes": 64557,
+    "sha256": "95ba2e4f13d3eb8c68fa6ff58c315f13e29dd6343d38f96cb9f28c0c77a6edfc"
+  },
+  {
+    "path": "dist/onboarding/voice/male_jarvis-truth.mp3",
+    "bytes": 75309,
+    "sha256": "4f8eb5c9dad5236f96f5d9d04a9205698764c8c803a22cd6c35c9de82d1efd0c"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-ask.mp3",
+    "bytes": 40556,
+    "sha256": "9482fae93d232f34d02f58e41908c728ad068776cd8e2e08f0a1d90f105f3359"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-awake.mp3",
+    "bytes": 46701,
+    "sha256": "08df5a69db4a933a539eaa2c21e9bc3268e7877007d130cbdfdf34d27a880f9e"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-calls.mp3",
+    "bytes": 32301,
+    "sha256": "fbd117e36e41556cbaa4e4615042d3642a4af49bbb1e5ad82aa4e53aa6c95e5b"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-contact.mp3",
+    "bytes": 106605,
+    "sha256": "bbd479bfb6bb4c1fa935e746d2b8fb8422d5e5b197dab36ad35235a84e530583"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-name.mp3",
+    "bytes": 30957,
+    "sha256": "9a34b963371371d09c566f2c30a3f9cf543a1ea2c6cb0286cf27af0e19acbd5e"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-reply-alone.mp3",
+    "bytes": 63020,
+    "sha256": "f04051b85d3eeebb2b3239bb624a4cd2c55e4c4169f63e4d347cfb298e19d7f0"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-reply-dream.mp3",
+    "bytes": 63404,
+    "sha256": "3e020f5a2da470c3e21d9b2b01561240980b13975edd83a9d7d412370f05c6c1"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-reply-heavy.mp3",
+    "bytes": 65900,
+    "sha256": "a829f545439e5cf8c190ebf65690de939ebb939a050c8503111cee7a5278f797"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-reply-talk.mp3",
+    "bytes": 41516,
+    "sha256": "e2d9cd123f39b1384694fc5e47275e7d72138efd1294283bdee84ced7076d606"
+  },
+  {
+    "path": "dist/onboarding/voice/male_mentor-sample.mp3",
+    "bytes": 45357,
+    "sha256": "1d950cb1b02c7afed8bd42b0d7bc8715abe8653d1bcbc8aabf6f6b609bb80ec0"
+  },
+  {
+    "path": "dist/theme-previews/stonic-theme-crimson.png",
+    "bytes": 769240,
+    "sha256": "2d03a1a1d9f9c7a907abc4943399c694cf767958669d1f9cc40c447d11cc8e41"
+  },
+  {
+    "path": "dist/theme-previews/stonic-theme-cyan.png",
+    "bytes": 785904,
+    "sha256": "8f2703b51a09847125439fd6e253d0d3996f86ffb172c351355715e00201d491"
+  },
+  {
+    "path": "dist/theme-previews/stonic-theme-emerald.png",
+    "bytes": 785055,
+    "sha256": "22ef33161210ebb940b57e70f8c24272884c43fe7970a324a415b655c1a20f53"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-agents.mp3",
+    "bytes": 66477,
+    "sha256": "e588013b52a87e4c84c194570f367ddac66800dd72db0d9f4381631551e9195b"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-awareness.mp3",
+    "bytes": 62061,
+    "sha256": "b0201df31e0b5d26dd6a97ea907685f6296d71e88db7cecd977a52ed1f3d0e52"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-billing.mp3",
+    "bytes": 44973,
+    "sha256": "edb02d691a711e1371070d0585def3f6925d705a6c3d1b123647c4fdea36f68e"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-character.mp3",
+    "bytes": 54573,
+    "sha256": "1ee8bc103d641c293969f96c1fc86695128f4a67a1300f8d77957718cce6a613"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-chat.mp3",
+    "bytes": 48237,
+    "sha256": "159ced4c25a6d27a6d2faf3a935584cbc9a5b4d28c650a884adc371b8e3c6f33"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-classic.mp3",
+    "bytes": 59181,
+    "sha256": "52c127052bc76f0f644d769a2c94880d7e12de2e05add088ed9a1ec081403ad2"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-explore.mp3",
+    "bytes": 33069,
+    "sha256": "55fba913cb25ea5eaea7b5da8457b01c4931e96743d9e4597bb4470fe175689e"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-floating.mp3",
+    "bytes": 44013,
+    "sha256": "43eacad74ab43770890247f5effea256303f3e7c36043477097aeb842b87e843"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-intro.mp3",
+    "bytes": 50925,
+    "sha256": "e1541d1c849102f65993b5f2429d6b38bfab4defdf28a53bbf81be2357dc67d0"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-lanes.mp3",
+    "bytes": 52845,
+    "sha256": "93f199cf51b0206ec744ccf6a1895de8eb35707663b0213e561f51c12ebea63e"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-memory.mp3",
+    "bytes": 59565,
+    "sha256": "053dc12e63501a8704767a3d340e491103ac5b01eb6287f7c80418c7859f782b"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-new.mp3",
+    "bytes": 50925,
+    "sha256": "2bdae43df38f8136cf636b1661d77b2b4bd53aac261027eb36eafd013da3019b"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-outro.mp3",
+    "bytes": 41133,
+    "sha256": "bbf5bbd79b5e7bc327ac4bb74e9e4db6cbe119e65f60c682aa2b8cd9e3cbcea2"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-settings.mp3",
+    "bytes": 52653,
+    "sha256": "5392ab6f982b67498ee78fb04415021e6c60b8822ee7cda2fd297b22e2711956"
+  },
+  {
+    "path": "dist/tour/voice/female_girlfriend-talk.mp3",
+    "bytes": 54765,
+    "sha256": "fa05b20b1261ef9b4feada209554aad93018408f8c042381acf30aed5c258100"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-agents.mp3",
+    "bytes": 52077,
+    "sha256": "d0d89dfdbf29c8ed6bddbd80f262a2888d892485805cdd4d06061f6e6d5c49c8"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-awareness.mp3",
+    "bytes": 57069,
+    "sha256": "f64abe40d375ddd69f73cb0024eb764f54fb32150bbbb1b89a8ec77538184b67"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-billing.mp3",
+    "bytes": 36141,
+    "sha256": "d837fcb99bddc1b793197017ff55c472612912f0d52a7bc98afefa6ea9595037"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-character.mp3",
+    "bytes": 60525,
+    "sha256": "a084460088811bea2d77d8f03b6742c7fe93cc0134327d00fb050c4a1f847fb6"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-chat.mp3",
+    "bytes": 41325,
+    "sha256": "99df647a9a412da54715eb98f58deb093259bc31afb2a52e38b078a3c19cd6c7"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-classic.mp3",
+    "bytes": 49581,
+    "sha256": "1384d534366350d0bfa190b3a01f1dbd8fc073e0a8712e0551e759a41e5c5ac3"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-explore.mp3",
+    "bytes": 43437,
+    "sha256": "dbdd6242511ba1202104ecb6ed9195c0c73ad922907964e31d9a67e2aaba3365"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-floating.mp3",
+    "bytes": 44205,
+    "sha256": "51be0ea5909270ea76198370a32f703aadcd79da4cef648daae18a5294f7382e"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-intro.mp3",
+    "bytes": 50733,
+    "sha256": "0b5c03365a3b3894e2c5be274d7091aba262357148514f26a5db1a87c92529d8"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-lanes.mp3",
+    "bytes": 34029,
+    "sha256": "9a0936ad29c932d5048a6075aa8a90a84dd94651878c8607473cc72c55b86e16"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-memory.mp3",
+    "bytes": 51693,
+    "sha256": "894af5354d988d53eea034ac483f4dd8d36e0243beb711f3718d9b1fb7ad8257"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-new.mp3",
+    "bytes": 51693,
+    "sha256": "b4072dd9774eff0cce3fe43998fbf2d69955eb0914b71fd392219f2707403309"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-outro.mp3",
+    "bytes": 37293,
+    "sha256": "4e34bb11c24142694b6e019ab1f4bb80467dfb09099522cfc8c25bcab0a7db88"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-settings.mp3",
+    "bytes": 47277,
+    "sha256": "688f08fd41ef8a4a155fd9547d6634a2bac07ed068f052022d0e7ba9d5244f74"
+  },
+  {
+    "path": "dist/tour/voice/male_jarvis-talk.mp3",
+    "bytes": 45357,
+    "sha256": "d49d92f88db5612299457daefefc78e813f9b06651e670c529f7acf58838d64c"
+  },
+  {
+    "path": "dist/vendor/mermaid.min.js",
+    "bytes": 3164970,
+    "sha256": "217b66ef4279c33c141b4afe22effad10a91c02558dc70917be2c0981e78ed87"
+  },
+  {
+    "path": "electron/agenttown-preload.js",
+    "bytes": 1495,
+    "sha256": "0edd168f6eae58c732244153ac27a490be003f5534fb006ec5a21ffafca5dac1"
+  },
+  {
+    "path": "electron/hermes-preload.js",
+    "bytes": 1732,
+    "sha256": "94f60c5f94c75ffad91b2129739564d483938a6076661fddf75fc7f2fff18497"
+  },
+  {
+    "path": "electron/main.js",
+    "bytes": 61,
+    "sha256": "de4effa7b58c7f188ba9a6694f6e3ebcca2ebba33e9a68cc830d6537f58d52e7"
+  },
+  {
+    "path": "electron/main.jsc",
+    "bytes": 225664,
+    "sha256": "b76646efb8427f07aff95632f9c3db36eb36648a9bb130054623f8f9e726b4e5"
+  },
+  {
+    "path": "electron/main/bootstrap/stonic-bootstrap.js",
+    "bytes": 2826,
+    "sha256": "bb7a348d381fdfd4c8efaa7a669eecbbd986920b7f57bfe5dd37b98c13f1d1df"
+  },
+  {
+    "path": "electron/main/ipc/agenttown-handlers.js",
+    "bytes": 1764,
+    "sha256": "d0d347524af585f5e0f852eb0f53083df9f4604fc56b943f5bd0d58a8accd7f5"
+  },
+  {
+    "path": "electron/main/ipc/awareness-handlers.js",
+    "bytes": 1237,
+    "sha256": "f69cf34d9320e3cd985ed4016c0b42d4d861974ba5e4234228084fa53c847226"
+  },
+  {
+    "path": "electron/main/ipc/computer-handlers.js",
+    "bytes": 1332,
+    "sha256": "fdbff8f964739c6390615815032b949f9f7e51bb8ac2e3f99f8200007955c04d"
+  },
+  {
+    "path": "electron/main/ipc/facelock-handlers.js",
+    "bytes": 1829,
+    "sha256": "136622ed4e6083bcdcb83d2f36c1cd30c285ab406d4db3a609988ffb4283b388"
+  },
+  {
+    "path": "electron/main/ipc/hermes-handlers.js",
+    "bytes": 9499,
+    "sha256": "d8cdfa1e6a601df5fc07b99433362969210aa550bfb1fa02cb5fb25e69c5e5bf"
+  },
+  {
+    "path": "electron/main/ipc/index.js",
+    "bytes": 4555,
+    "sha256": "b0265bae3708e90f75838221c9638f0bd89d4a4f1754de4bbf6b194eb163d733"
+  },
+  {
+    "path": "electron/main/ipc/memory-handlers.js",
+    "bytes": 6038,
+    "sha256": "bd27a9311bfbcf6936266d0261d87eea3110e05ba79e0c33a869cda9f1a782b3"
+  },
+  {
+    "path": "electron/main/ipc/onboarding-handlers.js",
+    "bytes": 2562,
+    "sha256": "3aab03b328ce4498eb5a57c4da14eebd24a788355a66d4e66c2533f7b679c90d"
+  },
+  {
+    "path": "electron/main/ipc/skills-handlers.js",
+    "bytes": 8879,
+    "sha256": "d480fb658d83a27f8e86857c5f752cecdc47422d71fe3ee9b47c657b68d3277a"
+  },
+  {
+    "path": "electron/main/ipc/stonic-remote-handlers.js",
+    "bytes": 3511,
+    "sha256": "dff70e131862f1aaf254be52c3bdf23651953032312b2737edc653cd195fa4a6"
+  },
+  {
+    "path": "electron/main/ipc/system-handlers.js",
+    "bytes": 26021,
+    "sha256": "b82a35f7b6513fc961735bef00409e423b1c185c5687d38abd0c9026631aec02"
+  },
+  {
+    "path": "electron/main/ipc/voice-beta-handlers.js",
+    "bytes": 2452,
+    "sha256": "5bb7526b89fa08be86497cd468b057e92a5acdc3118892313158dd261a28438b"
+  },
+  {
+    "path": "electron/main/ipc/whatsapp-handlers.js",
+    "bytes": 13158,
+    "sha256": "297a8f5e5091fbdd2a00ea68d2b6ddb87400696fd70773a73a5bd28fac9a1d79"
+  },
+  {
+    "path": "electron/main/shared/paths.js",
+    "bytes": 2038,
+    "sha256": "8b940fa1e5a2e5b81f333267421177c9e3afd93490767a638888b19f5ca4d1cf"
+  },
+  {
+    "path": "electron/preload.js",
+    "bytes": 10116,
+    "sha256": "fa2e9f65c7c36a80046ac3cff5f270555b7c0dc843b2c8e1d7bd12fa90a35ed1"
+  },
+  {
+    "path": "electron/pwa/app.js",
+    "bytes": 14635,
+    "sha256": "3d699c010a1d37ff5e359485485bc6a8c40d7fd3fa2160e1b0580dd41d742f7d"
+  },
+  {
+    "path": "electron/pwa/icon-192.png",
+    "bytes": 57012,
+    "sha256": "8916ab4e9a6ec0bdb633c552138026833b76345b7a3cfa22a73e928b0ef05c43"
+  },
+  {
+    "path": "electron/pwa/icon-512.png",
+    "bytes": 57012,
+    "sha256": "8916ab4e9a6ec0bdb633c552138026833b76345b7a3cfa22a73e928b0ef05c43"
+  },
+  {
+    "path": "electron/pwa/index.html",
+    "bytes": 7255,
+    "sha256": "04270f0c5fe1df52e28473e205b9331f2189cf0deb92a9faed799d6e24cbf86e"
+  },
+  {
+    "path": "electron/pwa/logo.png",
+    "bytes": 48488,
+    "sha256": "44422f5e011ab4509c419c1b744501eb9961022686a5ad9d8cbedafe72dad07f"
+  },
+  {
+    "path": "electron/pwa/logo_backup.png",
+    "bytes": 57012,
+    "sha256": "8916ab4e9a6ec0bdb633c552138026833b76345b7a3cfa22a73e928b0ef05c43"
+  },
+  {
+    "path": "electron/pwa/manifest.json",
+    "bytes": 632,
+    "sha256": "7ddcf4deb21cb326d6eaa5cdea701af9b4a1039e77d1bac8ab0a7d98bcc408ba"
+  },
+  {
+    "path": "electron/pwa/style.css",
+    "bytes": 12950,
+    "sha256": "f6f5daf4a492ed7fbdae4435501eb5e34c6e92a983f6f464e7e09e0c2ce71caf"
+  },
+  {
+    "path": "electron/pwa/sw.js",
+    "bytes": 1113,
+    "sha256": "b38120ea40744ffa6fb6a00d2f09c77379cd7f7154300c9f9766383d1dd2f768"
+  },
+  {
+    "path": "electron/services/account-profile.js",
+    "bytes": 3249,
+    "sha256": "793add2a1954d85326e9860f1a9221d2852c922a097f23015114eb12f2e37e56"
+  },
+  {
+    "path": "electron/services/agenttown-manager.js",
+    "bytes": 29364,
+    "sha256": "7897aedccf577e84ddf69827ba55507c86997b9fed4917e8df49eb47ced829a5"
+  },
+  {
+    "path": "electron/services/awareness-focus-watch.js",
+    "bytes": 7008,
+    "sha256": "ba0234b7b5e3a3eb76604b2aef545c0dcee1e3c3f2ecc5afd129baf89120037f"
+  },
+  {
+    "path": "electron/services/awareness-manager.js",
+    "bytes": 24239,
+    "sha256": "77f3fae6748f544dcf6795b90a358f518bb75c05df5fb0accccc8b8eda55fd03"
+  },
+  {
+    "path": "electron/services/awareness-timeline.js",
+    "bytes": 12567,
+    "sha256": "a0dd6bbd4c5b2d454aadf936b8f04e8a74776f0f7f20cb9de7844fb9250e2ea2"
+  },
+  {
+    "path": "electron/services/browser-manager.js",
+    "bytes": 139501,
+    "sha256": "b8b99871eccf844c7e2fb3c9932b1235bf5dc5d5477113340dc7cf9e802c6fad"
+  },
+  {
+    "path": "electron/services/cdp-shim.js",
+    "bytes": 15662,
+    "sha256": "0abe180ab08142d3e9191e3b3148923fc2c2b4bf61ff51f1a507608acad0d6e2"
+  },
+  {
+    "path": "electron/services/character-report.js",
+    "bytes": 6798,
+    "sha256": "b426d41303d66768037c8a4b09d44cb9780cba96dd9b6ef76ec3ab65ddd193ca"
+  },
+  {
+    "path": "electron/services/child-registry.js",
+    "bytes": 9059,
+    "sha256": "972af47a4eb22ad9138478981ef49510cb47dc59b2412a0a3975aa427312922d"
+  },
+  {
+    "path": "electron/services/computer-manager.js",
+    "bytes": 48977,
+    "sha256": "2da82ab2f9a804071c10ffc7ec00e8e356d4cae1bac61525a3e69d98358a3a67"
+  },
+  {
+    "path": "electron/services/computer-overlay.js",
+    "bytes": 11193,
+    "sha256": "7b79c9f49d93bdd6100532b40fc19e952a44ea7e8ade26d72e69d8e38a9f09d3"
+  },
+  {
+    "path": "electron/services/computer-runtime.js",
+    "bytes": 8869,
+    "sha256": "3dbf1d483f46dc6c34cc40ef58cc45c813da939f483b90524d9da8e1915b6b24"
+  },
+  {
+    "path": "electron/services/desktop-manager.js",
+    "bytes": 24222,
+    "sha256": "7b92db79164368da5edae0ce0c8af0f7834bbd11eaa342b3772f2a08419db5c9"
+  },
+  {
+    "path": "electron/services/desktop-presence-native.js",
+    "bytes": 26480,
+    "sha256": "418272754d0e4ca495ca4a69ffc42e83fcbf67dde2ae868e7ebd47f10a50ed18"
+  },
+  {
+    "path": "electron/services/desktop-presence.js",
+    "bytes": 36251,
+    "sha256": "d5737fa75ffce580d24bd862faf8da5151fea74864c353c7aa08b5f01d9d9f40"
+  },
+  {
+    "path": "electron/services/facelock-core.js",
+    "bytes": 9717,
+    "sha256": "53d11e7512a53a23694aa76f7e6673be9c38d01b170d835e5658980265ab6c3e"
+  },
+  {
+    "path": "electron/services/facelock-manager.js",
+    "bytes": 9505,
+    "sha256": "3004f32bc2090c85577ebfc61129c767acdeba7ea08a602846bd6aef68ec344e"
+  },
+  {
+    "path": "electron/services/hermes-manager.js",
+    "bytes": 87325,
+    "sha256": "9b63ad78ab41ff9d2fe3402944b6a703ebcf0a6af39b9aafd6905e71bb797365"
+  },
+  {
+    "path": "electron/services/hermes-runtime.js",
+    "bytes": 8208,
+    "sha256": "9da72869d0f52274ae8d9167d08b3c14b19664f6a07824449b05bd559bcd8f0b"
+  },
+  {
+    "path": "electron/services/key-store.js",
+    "bytes": 3641,
+    "sha256": "1a6b046bbb0c6fc864fbd5fa77cf02074c3cbc4d3d1623da42baa8047c3df0c1"
+  },
+  {
+    "path": "electron/services/login-result-page.js",
+    "bytes": 8975,
+    "sha256": "e78e38aeefcbf775a2d3abf5b49952f6f6ae624eeac7b5de1a5bccc1e629c21e"
+  },
+  {
+    "path": "electron/services/machine-id.js",
+    "bytes": 5087,
+    "sha256": "0dae8f1200d96385f7dbf22ccb5d20c878e9414057f559fc489a7fdf49cc86ae"
+  },
+  {
+    "path": "electron/services/macos-permissions.js",
+    "bytes": 3032,
+    "sha256": "1deca25eeea241d265d8ef532e9b2f62a83caba8cf7a8316706a1dec300ecba9"
+  },
+  {
+    "path": "electron/services/macos-updater.js",
+    "bytes": 13702,
+    "sha256": "6edebc6208f535c96e270b3127e7b25ccf880f5fa3404f5e2c77d82598b9f3fc"
+  },
+  {
+    "path": "electron/services/memory/bridge.js",
+    "bytes": 5922,
+    "sha256": "9ab61b700ea4caa91d4b3c3befba26f0c6109f71e88e48055b483ede4af2ffea"
+  },
+  {
+    "path": "electron/services/memory/config.js",
+    "bytes": 12273,
+    "sha256": "1a72998b80d6c4421a04a77b74f182eb4d73b9688ec5061f8074cacc41cd4116"
+  },
+  {
+    "path": "electron/services/memory/consolidate.js",
+    "bytes": 3787,
+    "sha256": "414c427a751a7d9f4719f5783f05d90741f544c36ac698c9e758949539bbab71"
+  },
+  {
+    "path": "electron/services/memory/context.js",
+    "bytes": 15361,
+    "sha256": "0e9013dc3c47cc3565d0ca47a7831ab291b4887b60c41c90aab8d8060ea0f4fb"
+  },
+  {
+    "path": "electron/services/memory/db.js",
+    "bytes": 11733,
+    "sha256": "7faf6dbc04a5794d8a0e8ffc6a22080e2bfdeba3a9e3f7519ce7dbcd25387c00"
+  },
+  {
+    "path": "electron/services/memory/digest.js",
+    "bytes": 23902,
+    "sha256": "9c5778c424515e8c43ede60fdfece5a697bdec21f75fdacc79958dca304b726c"
+  },
+  {
+    "path": "electron/services/memory/jobs.js",
+    "bytes": 6495,
+    "sha256": "8122d5aaf350de7c04d97492ddb2f0e7d6ce6122af79b9296991fc4bf4a5ff6b"
+  },
+  {
+    "path": "electron/services/memory/lexicon.js",
+    "bytes": 10425,
+    "sha256": "6c72b3b322d5e4c30a91df05e4b76a94c68db4454b638f8c44e51105f1cbc2f5"
+  },
+  {
+    "path": "electron/services/memory/llm-relay.js",
+    "bytes": 3371,
+    "sha256": "c40af382b73b0bf068221ef865d55029f6d6fd4852bdeef2db121c7c29112d09"
+  },
+  {
+    "path": "electron/services/memory/normalize.js",
+    "bytes": 31954,
+    "sha256": "24078b0cedf76a9169863cadc723ed37e54fd9a79a342e1a8d29d761a9d9d28d"
+  },
+  {
+    "path": "electron/services/memory/recall-agent.js",
+    "bytes": 26790,
+    "sha256": "7c75bc2e9c868dc5cc00244553bf27f6d7a54df4f139c749fec51b5f2a24d7c2"
+  },
+  {
+    "path": "electron/services/memory/schema.js",
+    "bytes": 14041,
+    "sha256": "151dfe4d57f5f84352768a9b281e0287a3f32da6155c1096ba82176545d4a4b8"
+  },
+  {
+    "path": "electron/services/memory/search.js",
+    "bytes": 24559,
+    "sha256": "5d7491be64d8d0ea18b993758d749eff58b7a6d0be7cd0935f39285be1a1d34c"
+  },
+  {
+    "path": "electron/services/memory/secrets.js",
+    "bytes": 46558,
+    "sha256": "fa8ccfad5f56340abe5a077998404a2e121a34207e1080468a66077ad5adfb04"
+  },
+  {
+    "path": "electron/services/memory/service.js",
+    "bytes": 38964,
+    "sha256": "6eecbfd335c447ebb96965284f7c4bc3142d09f7ec7f827f965574c72d0f2c10"
+  },
+  {
+    "path": "electron/services/memory/store.js",
+    "bytes": 42870,
+    "sha256": "1c69cf55e20f5e20292eea05f602342c17dfd5d9543b270777297f8e793ca2bb"
+  },
+  {
+    "path": "electron/services/memory/timefmt.js",
+    "bytes": 6845,
+    "sha256": "bdc31914a5915cc901998faa2f7908b682132f43a4cc7b6aac48165a2bedf2d4"
+  },
+  {
+    "path": "electron/services/onboarding-answers.js",
+    "bytes": 2241,
+    "sha256": "909a594c0c81a4d383c580c51a0c63e2f668e1fc678f289e4dfdb57d0d66fdcb"
+  },
+  {
+    "path": "electron/services/platform-utils.js",
+    "bytes": 11443,
+    "sha256": "d365f8df5832e34fa274af5bc485c125495f42a7fb9f7bcadd6d771459e298c6"
+  },
+  {
+    "path": "electron/services/shell-runner.js",
+    "bytes": 18306,
+    "sha256": "6da34d818bdf80f349ababc945d2ce7ecfd7fee7f87372c91a95c505929ed483"
+  },
+  {
+    "path": "electron/services/staged-updater.js",
+    "bytes": 81772,
+    "sha256": "1e4036030a48a822114be38b268e3b5f96e343dfca2a2635d059c8d3a1693ac4"
+  },
+  {
+    "path": "electron/services/static-server.js",
+    "bytes": 6885,
+    "sha256": "04b14bb3dc0301dd3a16f2c9a89cfd7a2b823fdfdf36fb202c76ae5e40e48ad7"
+  },
+  {
+    "path": "electron/services/stonic-bridge.js",
+    "bytes": 16635,
+    "sha256": "68a914410583163a18c6fbd2a500487084656e80864f1df06e0e38b3adf64e6e"
+  },
+  {
+    "path": "electron/services/stonic-plugin.js",
+    "bytes": 9866,
+    "sha256": "b3283b9b28aa76ae2ea1dd4f299de1df9d0784bde290bfa9048e59ed4249e47b"
+  },
+  {
+    "path": "electron/services/telemetry.js",
+    "bytes": 15053,
+    "sha256": "c91d1281dc7dd032c9d8808821afd2758879b0c824ad8bc5d83d8aacbcbfaf43"
+  },
+  {
+    "path": "electron/services/visual-page-capture.js",
+    "bytes": 9363,
+    "sha256": "6546d7ca3647c34c2fd1c036fcf7ab1934585e2bcd1d84b9a7cf67aef2d639ee"
+  },
+  {
+    "path": "electron/services/voice-beta-manager.js",
+    "bytes": 54679,
+    "sha256": "877896c3e657f86b9a30720bd3250c02dac86c862baa5d5e68a305738fab0620"
+  },
+  {
+    "path": "electron/services/voice-runtime.js",
+    "bytes": 6793,
+    "sha256": "cc757d959127ce15427a2f80b0dc3c5b25980281252abff0c88b44a040b9dc7d"
+  },
+  {
+    "path": "electron/services/web-search.js",
+    "bytes": 18226,
+    "sha256": "119a3cf41469d431a39a0255f75e09888c272770953945460bd18164f17a7b4c"
+  },
+  {
+    "path": "electron/services/whatsapp-pairing.js",
+    "bytes": 30711,
+    "sha256": "789f739b12a5a312d28176905a042e794859e73506347eac2987d3c0d1d8fff8"
+  },
+  {
+    "path": "package.json",
+    "bytes": 1311,
+    "sha256": "22f010040f2a9a34a77ac9f5668425acf4a84dd6f0e8d23d12845015feb4f41f"
+  }
+]

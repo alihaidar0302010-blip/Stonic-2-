@@ -1,0 +1,14 @@
+'use strict';
+const {normalizeCommand}=require('./command-intent.cjs');
+function taskDialogue(text,{runs=[],chatId='',emit=()=>{}}={}){
+ const q=normalizeCommand(text).trim(),review=/^(?:(?:please )?(?:open|show|see)(?: me)? (?:the |my |pending |task |action |tool )*review(?: (?:button|card|action))?[.!?]?|I am clicking on the review but (?:that|it) is not opening[.!?]?)$/i.test(q)||/(?:रिव्यू|समीक्षा).*(?:खोल|दिखा)|(?:کھول|دکھا).*ریویو|ریویو.*(?:کھول|دکھا)/i.test(q),notify=/\b(?:let me know|tell me|notify me|update me)\b.*\b(?:done|finish|complete)|\b(?:done|finish|complete)\b.*\b(?:let me know|tell me|notify me|update me)|हो जाए.*बता|पूरा.*बता|(?:مکمل|ہو جائے).*بتا/i.test(q),agents=/\b(?:other|all|background).*(?:agents?).*(?:doing|status|running)|(?:एजेंट|ایجنٹس).*(?:क्या|کیا)/i.test(q),status=/\b(?:task|work|job|blueprint|diagram)\b.*\b(?:status|progress|done|complete|finish)\w*\b|\b(?:status|progress|done|complete|finish)\w*\b.*\b(?:task|work|job|blueprint|diagram)\b|^(?:(?:did|have|has) (?:you |it )?(?:finish(?:ed)?|complete(?:d)?|done)(?: it| that)?|is it (?:done|complete|finished))(?: yet)?[.!?]?$|काम.*(?:पूरा|हुआ)|(?:کام|ٹاسک).*(?:مکمل|حالت|ہوا)/i.test(q);
+ if(!review&&!notify&&!agents&&!status)return null;
+ const scoped=runs.filter(r=>r.owner==='stonic'&&(!chatId||r.chatId===chatId||!r.chatId&&['queued','running','awaiting_approval'].includes(r.status))),active=r=>['queued','running','awaiting_approval'].includes(r.status),run=review?scoped.find(r=>r.status==='awaiting_approval'):scoped.find(active)||scoped[0];
+ if(agents){const busy=runs.filter(r=>r.owner!=='stonic'&&active(r));return{content:busy.length?busy.map(r=>(r.agent||'Agent')+': '+r.status+' — '+String(r.prompt||'').slice(0,100)).join('\n'):'No other agents are running.'};}
+ if(!run)return{content:review?'There is no pending task review in this conversation.':'There is no Stonic task in this conversation to report.'};
+ const task=String(run.prompt||'Your task').slice(0,120),action=String(run.approval?.name||'the next action').replaceAll('_',' ');
+ if(review){emit('assistant.review',{runId:run.id,...(run.chatId?{chatId:run.chatId}:{})});return{content:'Opening the task review. Check the proposed '+action+' action, then choose Approve action or Decline. Nothing is approved automatically.'};}
+ const detail=run.status==='awaiting_approval'?'Waiting for your review of '+action+'. That action has not run yet.':run.status==='done'?'Completed. '+String(run.result||'Its verified result is in the task card.').slice(0,350):run.status==='error'?'Failed: '+String(run.error||'Open its task card for the reported error.').slice(0,300):run.status==='stopped'||run.status==='interrupted'?'Stopped before completion.':run.status==='queued'?'Queued; it has not finished.':'Still working; it has not finished.';
+ return{content:task+'\n'+detail+(notify&&active(run)?' I will announce the result when this task finishes.':'')};
+}
+module.exports={taskDialogue};

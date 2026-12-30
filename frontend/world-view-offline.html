@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    html,body{height:100%;margin:0;background:#071017;color:#a8c7d0;font:13px/1.5 "Segoe UI",sans-serif}
+    body{display:grid;place-items:center;text-align:center;padding:20px;box-sizing:border-box}
+    main{max-width:360px}strong{display:block;color:#55d8ed;font:700 12px monospace;letter-spacing:1px}p{color:#899ba4}
+  </style>
+</head>
+<body><main><strong>WORLD VIEW IS STARTING</strong><p id="detail">Restart Stonic 2 if the live globe does not appear.</p></main><script>const reason=new URLSearchParams(location.search).get('reason');if(reason)document.querySelector('#detail').textContent=reason;</script></body>
+</html>

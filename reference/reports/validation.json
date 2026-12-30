@@ -1,0 +1,14 @@
+{
+  "recovered_ui_files": 293,
+  "all_ui_hashes_match": true,
+  "page_title": [
+    "Stonic Desktop"
+  ],
+  "http_status": 200,
+  "asset_status": {},
+  "browser_verified": "Original Stonic onboarding and license-server connection screen rendered",
+  "source_form": "Shipped JavaScript/CSS renderer and Electron service sources; original React/TypeScript component source absent",
+  "desktop_features": "Require original Electron host and integrations",
+  "original_ui_hashes_still_match": true,
+  "preview_adjustment": "Only the No Internet Connection notice is hidden; account and service logic unchanged"
+}

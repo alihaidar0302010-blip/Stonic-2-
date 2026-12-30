@@ -1,0 +1,20 @@
+node_modules/
+runtime/
+extensions/scrapling-venv/
+data/
+logs/
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+runtime.local.json
+
+# Local snapshots and bundled tools are not source-controlled project files.
+backups/
+archive/
+reference/original/dist/
+extensions/vosk-model-small-en-us-0.15/
+extensions/*.exe
+extensions/*.zip
+extensions/node.exe

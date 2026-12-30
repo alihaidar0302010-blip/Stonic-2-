@@ -1,0 +1,119 @@
+{
+  "source": "C:\\Users\\laalh\\.codex\\visualizations\\2026\\10\\26\\01a176fd-8b1a-7bb2-be11-57c333daeec8\\stonic-ui-project",
+  "destination": "C:\\Users\\laalh\\Desktop\\Stonic 2",
+  "completedAt": "2026-10-27T10:24:19.394Z",
+  "mappings": [
+    {
+      "source": "demo/dist",
+      "destination": "frontend",
+      "files": 42,
+      "bytes": 4684290
+    },
+    {
+      "source": "server",
+      "destination": "backend",
+      "files": 4,
+      "bytes": 33064
+    },
+    {
+      "source": "features",
+      "destination": "features",
+      "files": 39,
+      "bytes": 665003
+    },
+    {
+      "source": "test",
+      "destination": "tests",
+      "files": 3,
+      "bytes": 13966
+    },
+    {
+      "source": "source",
+      "destination": "reference/original",
+      "files": 293,
+      "bytes": 143525544
+    },
+    {
+      "source": "references",
+      "destination": "reference/design",
+      "files": 9,
+      "bytes": 3406713
+    },
+    {
+      "source": "data",
+      "destination": "data",
+      "files": 2,
+      "bytes": 1369
+    },
+    {
+      "source": "node_modules",
+      "destination": "node_modules",
+      "files": 7156,
+      "bytes": 133267775
+    },
+    {
+      "source": "desktop",
+      "destination": "runtime/desktop",
+      "files": 68558,
+      "bytes": 3139760015
+    },
+    {
+      "source": "preview-logs",
+      "destination": "logs/previous-preview",
+      "files": 2,
+      "bytes": 52
+    },
+    {
+      "source": "desktop-launch-logs",
+      "destination": "logs/original-launch",
+      "files": 3,
+      "bytes": 5620
+    },
+    {
+      "source": "tests",
+      "destination": "archive/previous-tests",
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "source": "tools",
+      "destination": "archive/build-tools",
+      "files": 2,
+      "bytes": 14386
+    }
+  ],
+  "totalFiles": 76113,
+  "totalBytes": 3425377797,
+  "skippedLinks": [
+    "desktop\\resources\\hermes-runtime\\src\\node_modules\\web",
+    "desktop\\resources\\hermes-runtime\\src\\node_modules\\@hermes\\shared"
+  ],
+  "missing": [],
+  "originalFilesVerified": 293,
+  "originalFilesChanged": 0,
+  "rootFilesPreserved": true,
+  "checks": {
+    "syntax": "passed",
+    "automatedTests": {
+      "passed": 5,
+      "failed": 0
+    },
+    "staticRoutesVerified": 8,
+    "desktopRuntimeFound": true,
+    "desktopLibrariesImported": true,
+    "realDesktopActionsExecuted": false,
+    "checkedAt": "2026-10-27T10:26:41.241Z"
+  },
+  "restoredLinks": [
+    {
+      "path": "runtime\\desktop\\resources\\hermes-runtime\\src\\node_modules\\web",
+      "target": "runtime\\desktop\\resources\\hermes-runtime\\src\\web",
+      "sourceTargetExists": true
+    },
+    {
+      "path": "runtime\\desktop\\resources\\hermes-runtime\\src\\node_modules\\@hermes\\shared",
+      "target": "runtime\\desktop\\resources\\hermes-runtime\\src\\apps\\shared",
+      "sourceTargetExists": false
+    }
+  ]
+}

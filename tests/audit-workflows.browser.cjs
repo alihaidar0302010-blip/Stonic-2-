@@ -1,0 +1,2 @@
+const {spawnSync}=require('node:child_process'),path=require('node:path');
+const root=path.resolve(__dirname,'..');for(const file of ['audit-settings.browser.cjs','audit-media.browser.cjs','godseye-embed.browser.cjs']){const result=spawnSync(process.execPath,[path.join(__dirname,file)],{cwd:root,stdio:'inherit',windowsHide:true,timeout:90000});if(result.error)throw result.error;if(result.status!==0)process.exit(result.status||1);}

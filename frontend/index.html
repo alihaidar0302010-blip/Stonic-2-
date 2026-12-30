@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stonic 2</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/__demo/app.css">
+  <link rel="stylesheet" href="/__demo/fidelity.css">
+  <link rel="stylesheet" href="/__demo/working.css">
+  <link rel="stylesheet" href="/__demo/latest.css">
+  <script defer src="/__demo/app.js"></script>
+  <script defer src="/__demo/working.js"></script>
+  <script defer src="/__demo/town.js"></script>
+  <script defer src="/__demo/gestures.js"></script>
+  <script defer src="/__demo/avatar.js"></script>
+  <script defer src="/__demo/latest.js"></script>
+  <link rel="stylesheet" href="/__demo/features.css">
+  <link rel="stylesheet" href="/__demo/polish.css">
+  <script defer src="/__demo/offline-voice-audio.js"></script>
+  <script defer src="/__demo/live-voice.js"></script>
+  <script defer src="/__demo/chat-speech.js"></script>
+  <script defer src="/__demo/original-awareness-speech.js"></script>
+  <script defer src="/__demo/smart-status.js"></script>
+  <script defer src="/__demo/face-lock.js"></script>
+  <script defer src="/__demo/original-ui.js"></script>
+  <script defer src="/__demo/restoration.js"></script>
+  <script defer src="/__demo/context-capture.js"></script>
+  <script defer src="/__demo/features.js"></script>
+  <script defer src="/__demo/polish.js"></script>
+  <link rel="stylesheet" href="/__demo/settings.css">
+  <link rel="stylesheet" href="/__demo/restoration.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="/logo_withoutbackground.png" alt=""><strong>Stonic AI</strong><span class="divider"></span></div>
+    <div class="header-actions"><button class="quiet" data-dialog="video"><span data-icon="play"></span>Quick start</button><button class="quiet" data-dialog="feedback"><span data-icon="message"></span>Feedback</button></div>
+    <button class="top-status" data-dialog="about" title="About this independent local preview"><i class="dot"></i><span>LOCAL PREVIEW</span><time id="clock"></time></button>
+    <div class="window-decoration" aria-hidden="true"><span data-icon="minus"></span><span data-icon="maximize"></span><span data-icon="close"></span></div>
+  </header>
+  <main class="workspace">
+    <aside class="left-column">
+      <section class="panel media-panel">
+        <div class="panel-heading"><h2><i class="dot"></i> MEDIA LINK</h2><span class="muted">···</span></div>
+        <div class="media-empty"><span class="tag">CAMERA / SCREEN IDLE</span><div class="media-actions"><button class="icon-button" disabled title="Desktop connection required" aria-label="Camera unavailable"><span data-icon="camera"></span></button><button class="icon-button" disabled title="Desktop connection required" aria-label="Screen unavailable"><span data-icon="monitor"></span></button></div></div>
+      </section>
+      <section class="panel globe-panel">
+        <div class="panel-heading"><h2><i class="dot"></i> SAT-LINK FEED</h2></div>
+        <div class="satellite-frame"><div class="satellite-title"><i class="dot"></i><span class="satellite-label">WORLD VIEW</span><span data-icon="refresh"></span></div><div class="map-controls world-view-status">LIVE GLOBAL MAP · OPEN SATELLITE, FLIGHT, WEATHER AND EVENT LAYERS IN EXPAND</div><div class="globe" aria-label="Live God's Eye View globe"><span class="map-preview-badge">STARTING WORLD VIEW…</span></div>
+        <div class="tiny-tabs"><span class="selected"><span data-icon="target"></span>Today</span><span><span data-icon="globe"></span>Map</span><span><span data-icon="search"></span>Search</span><span><span data-icon="alert"></span>Alerts</span><span><span data-icon="more"></span>More</span></div></div>
+      </section>
+      <section class="panel status-panel">
+        <div class="panel-heading"><h2><i class="dot"></i> TODAY HEADLINES</h2><span class="headline-tools"><span data-icon="refresh"></span><span data-icon="columns"></span><span data-icon="sliders"></span></span></div>
+        <div class="status-line"><span class="number">01</span><div><b>No live news feed connected.</b></div></div>
+        <div class="status-line"><span class="number">02</span><div><b>Static satellite preview.</b></div></div>
+        <div class="status-line"><span class="number">03</span><div><b>Local notes are ready.</b></div></div>
+        <div hidden><span id="note-count">0</span><span id="memory-count">0</span></div>
+      </section>
+    </aside>
+
+    <section class="center-column">
+      <div class="core-layout">
+        <nav class="core-nodes" aria-label="Workspace settings">
+          <button class="core-node" data-dialog="memory"><span class="node-icon" data-icon="brain"></span><span>MEMORY</span><i></i></button>
+          <button class="core-node orange" data-dialog="skills"><span class="node-icon" data-icon="book"></span><span>SKILLS</span><i></i></button>
+          <button class="core-node green" data-dialog="soul"><span class="node-icon" data-icon="ghost"></span><span>SOUL</span><i></i></button>
+          <button class="core-node gray" data-dialog="settings"><span class="node-icon" data-icon="settings"></span><span>SETTING</span><i></i></button>
+        </nav>
+        <div class="core-wires" aria-hidden="true"><svg viewBox="0 0 197 276" preserveAspectRatio="none"><path d="M0 24H70L170 122H197"/><path d="M0 100H70L102 134H197"/><path d="M0 176H70L102 146H197"/><path d="M0 252H70L170 158H197"/></svg></div>
+        <section class="panel orb-panel" aria-label="Stonic visual core">
+          <div class="core-label"><span data-icon="brain"></span><span id="core-status">THINKING</span><button id="thinking-toggle" class="switch-decoration" role="switch" aria-checked="true" aria-label="Particle animation"></button></div>
+          <canvas id="orb" aria-label="Animated blue particle sphere"></canvas>
+          <div class="orb-caption"><span id="character-label">STONIC</span><small>LOCAL WORKSPACE</small></div>
+          <button id="animate-button" class="start-button" title="AI services are not connected in this preview">START AI</button>
+        </section>
+      </div>
+
+      <section class="panel town-panel">
+        <div class="town-heading"><h2><i class="dot"></i> AGENT TOWN <small>LOCAL</small></h2><div class="segment" role="tablist" aria-label="Scene view"><button class="active" role="tab" aria-selected="true" data-scene="agents">agents</button><button role="tab" aria-selected="false" data-scene="hub">visual hub</button><button role="tab" aria-selected="false" data-scene="gesture">gesture</button></div><button class="icon-button scene-refresh" aria-label="Reset scene selection"><span data-icon="refresh"></span></button></div>
+        <div id="town-scene" class="town-scene"><div class="agent-chips"><button class="agent-chip active" data-agent="Alice"><span class="pixel-avatar avatar-alice"></span>Alice<i class="dot"></i></button><button class="agent-chip" data-agent="Bob"><span class="pixel-avatar avatar-bob"></span>Bob<i class="dot"></i></button><button class="agent-chip" data-agent="Carol"><span class="pixel-avatar avatar-carol"></span>Carol<i class="dot"></i></button><button class="agent-chip" data-agent="Dave"><span class="pixel-avatar avatar-dave"></span>Dave<i class="dot"></i></button></div><span class="scene-caption" id="scene-caption">Scene preview</span></div>
+        <div id="alternate-scene" class="alternate-scene" hidden></div>
+        <footer class="town-footer"><span><i class="dot"></i> Offline</span><span>✧ No model yet</span><span class="ctx-meter">CTX <i></i> —</span><span>♧ 0/4 busy</span><span class="footer-right">Scene preview</span></footer>
+      </section>
+    </section>
+
+    <section class="panel right-column">
+      <div class="right-tabs" role="tablist" aria-label="Workspace panel"><button role="tab" aria-selected="false" data-view="voice">VOICE</button><button class="active" role="tab" aria-selected="true" data-view="agent">AGENT</button><button role="tab" aria-selected="false" data-view="notes">NOTES</button><div class="right-tools"><button class="icon-button add-note" id="add-note" aria-label="New conversation or note" title="New conversation or note"><span data-icon="plus"></span></button><span data-icon="history" title="History is not connected"></span><span data-icon="terminal" title="Terminal is not connected"></span><span data-icon="expand" title="Panel view"></span></div></div>
+      <div id="notes-view" class="view notes-view" hidden><div class="notes-heading"><span>YOUR LOCAL NOTES</span><span class="saved" id="saved-status">Saved locally</span></div><div id="note-list" class="note-list"></div><input id="note-title" class="note-title" aria-label="Note title" placeholder="Untitled note"><textarea id="note-body" aria-label="Note content" placeholder="Write something worth remembering…"></textarea><div class="editor-footer"><span id="word-count">0 words</span><button class="quiet" id="download-note">↓ Export note</button></div></div>
+      <div id="agent-view" class="view agent-view"><div class="agent-intro"><span class="agent-empty-mark" data-icon="brain"></span><p>No model connected</p><span class="tag">LOCAL UI PREVIEW</span></div><div id="transcript" class="transcript" aria-live="polite"></div><form id="chat-form" class="composer"><input id="chat-input" aria-label="Demo message" placeholder="Type instruction or / command..."><button type="button" disabled aria-label="Voice requires a connected service"><span data-icon="mic"></span></button><button type="button" disabled aria-label="Attachments require a connected service"><span data-icon="paperclip"></span></button><button class="send-button" aria-label="Send demo message"><span data-icon="arrow"></span></button></form></div>
+      <div id="voice-view" class="view voice-view" hidden><div class="voice-orb">◉</div><h2>Voice interface</h2><p>Voice services are not connected in this local demo.</p><div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="tag">NO PROVIDER CONNECTED</span></div>
+      <div class="panel-footnote"><i class="dot"></i><span>LOCAL PREVIEW · SERVICES NOT CONNECTED</span></div>
+    </section>
+  </main>
+
+  <dialog id="workspace-dialog"><div class="dialog-header"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

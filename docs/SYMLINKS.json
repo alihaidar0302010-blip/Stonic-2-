@@ -1,0 +1,12 @@
+[
+  {
+    "path": "runtime\\desktop\\resources\\hermes-runtime\\src\\node_modules\\web",
+    "target": "runtime\\desktop\\resources\\hermes-runtime\\src\\web",
+    "sourceTargetExists": true
+  },
+  {
+    "path": "runtime\\desktop\\resources\\hermes-runtime\\src\\node_modules\\@hermes\\shared",
+    "target": "runtime\\desktop\\resources\\hermes-runtime\\src\\apps\\shared",
+    "sourceTargetExists": false
+  }
+]

@@ -1,0 +1,4 @@
+window.stonicAudio={level:0};
+for(const[id,action]of[['open','show'],['hide','companion/hide'],['call','voice/toggle'],['interrupt','voice/interrupt'],['stop','companion/stop']])document.getElementById(id).onclick=()=>stonicDesktop.call(action);
+stonicDesktop.onEvent(event=>{if(event.type==='voice-state'){window.stonicAudio={level:event.level,speaking:event.phase==='speaking'};document.getElementById('status').textContent=event.phase==='idle'?'Ready':event.phase;document.getElementById('call').textContent=event.active?'End voice':'Start voice';document.getElementById('call').setAttribute('aria-pressed',String(event.active===true));document.getElementById('companion-name').textContent=event.name||'Stonic';document.getElementById('companion-tasks').textContent=event.tasks?event.tasks+' active task'+(event.tasks===1?'':'s'):'';if(event.shape)window.stonicAvatar?.setShape(event.shape);}});
+dispatchEvent(new Event('latest-ready'));

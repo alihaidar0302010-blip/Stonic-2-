@@ -1,0 +1,3 @@
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');let count=0;
+function walk(folder){for(const d of fs.readdirSync(folder,{withFileTypes:true})){const file=path.join(folder,d.name);if(d.isDirectory()){if(d.name!=='vendor')walk(file);}else if(/\.(cjs|js)$/.test(d.name)){const r=spawnSync(process.execPath,['--check',file],{encoding:'utf8',windowsHide:true});if(r.status){process.stderr.write(r.stderr);process.exit(1);}count++;}}}
+for(const dir of ['backend','frontend','desktop','tests','tools'])walk(dir);console.log(count+' JavaScript files passed syntax checks.');

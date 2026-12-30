@@ -1,0 +1,53 @@
+{
+  "reference": "Packaged stonic-theme-cyan.png",
+  "reference_viewport": {
+    "width": 1920,
+    "height": 1024
+  },
+  "observed_layout": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 44
+    },
+    "left_rail": {
+      "x": 16,
+      "y": 60,
+      "width": 400,
+      "height": 956
+    },
+    "orb_panel": {
+      "x": 831,
+      "y": 70,
+      "width": 379,
+      "height": 362
+    },
+    "agent_town": {
+      "x": 432,
+      "y": 465,
+      "width": 816,
+      "height": 551
+    },
+    "right_panel": {
+      "x": 1264,
+      "y": 60,
+      "width": 640,
+      "height": 956
+    }
+  },
+  "normal_viewport": {
+    "width": 1075,
+    "height": 750,
+    "horizontal_overflow": false
+  },
+  "default_tab": "Agent",
+  "google_or_subscription_buttons": 0,
+  "runtime_errors_observed": [],
+  "original_recovered_files_unchanged": 293,
+  "limits": [
+    "Maps and Agent Town are static reference previews.",
+    "Agent replies and voice services are not connected.",
+    "This is an independent interface recreation, not an identical functional copy."
+  ]
+}

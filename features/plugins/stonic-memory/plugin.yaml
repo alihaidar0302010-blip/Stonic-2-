@@ -1,0 +1,17 @@
+name: stonic-memory
+label: Stonic Memory
+# `exclusive` = Hermes ki wo qism jis mein ek waqt mein ek hi provider chalta
+# hai (memory). Is qism ka plugin `plugins.enabled` se NAHI, sirf config ke
+# `memory.provider: stonic-memory` se chalta hai. Koi aur qism likhne par
+# Hermes ka aam loader isay khud load karne ki koshish karta, aur us ke context
+# par `register_memory_provider` hota hi nahi.
+kind: exclusive
+version: 1.0.0
+description: >
+  Stonic Memory Core ko Hermes ka memory provider bana deta hai: agent wohi
+  yaadash parhta aur likhta hai jo Stonic ka voice assistant istemal karta hai.
+  Ye plugin khud kuch store nahi karta; sirf Stonic desktop app ke local bridge
+  (127.0.0.1, STONIC_BRIDGE_URL + STONIC_BRIDGE_KEY) se baat karta hai. Desktop
+  app band ho ya yaadash band ho to chup rehta hai aur Hermes apni built-in
+  memory ke saath pehle jaisa chalta hai. Sirf Python ki standard library.
+author: Stonic AI

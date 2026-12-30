@@ -1,0 +1,27 @@
+{
+  "automated_tests": {
+    "passed": 5,
+    "failed": 0,
+    "provider": "isolated mock; no paid API calls"
+  },
+  "browser_checks": [
+    "chat response and approval proposal",
+    "approved note appears in Notes",
+    "edits survive reload",
+    "agent completion updates while dialog remains open",
+    "voice-panel typed input reaches chat",
+    "local gesture model loads without camera",
+    "no horizontal overflow at 1280px"
+  ],
+  "runtime_check": "Recovered desktop libraries import through Windows long-path bootstrap; no desktop task executed.",
+  "source_integrity": {
+    "verified_files": 293,
+    "changed_files": 0
+  },
+  "not_exercised": [
+    "real provider credentials or paid calls",
+    "microphone/camera permission and recording",
+    "live desktop actions"
+  ],
+  "preview": "http://127.0.0.1:9130/"
+}

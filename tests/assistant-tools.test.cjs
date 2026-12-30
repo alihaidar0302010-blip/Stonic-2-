@@ -1,0 +1,16 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');const {createAssistantTools}=require('../backend/assistant-tools.cjs');
+test('all assistant tools reach the existing services and retain privacy and confirmation requirements',async()=>{
+ const calls=[],state={settings:{shareNotes:true,shareMemory:true},notes:[{id:'one',title:'Fixture',body:'reference text'}]},record=(name,result={ok:true})=>async(...args)=>{calls.push({name,args});return result;};
+ const tools=createAssistantTools({getState:()=>state,saveWorkspace:record('save'),memory:{core:{remember:record('remember'),forgetMemory:record('forget')},recall:record('recall')},reminders:{list:record('reminder-list'),create:record('reminder-create'),cancel:record('reminder-cancel')},getRuns:()=>[{id:'existing',status:'running',prompt:'fixture'}],stopRun:record('stop'),emit:(...args)=>calls.push({name:'emit',args}),apiCatalog:()=>({list:record('api')}),breedHealth:()=>({lookup:record('breed')}),integrations:()=>({status:()=>({whatsapp:{running:true,connected:true,qr:'sensitive-qr'},dograh:{configured:true}}),dograh:{status:()=>({configured:true}),trigger:record('dograh')},whatsapp:{messages:record('messages'),send:record('send')}}),browserExecute:record('browser',{url:'https://fixture.example/',content:'Fixture source',interactive:[]})});
+ const cases={search_notes:{query:'reference'},save_note:{title:'Note',body:'Saved'},search_memory:{query:'fixture'},save_memory:{text:'Fact'},forget_memory:{id:'one'},reminder:{action:'create',text:'Water',afterSeconds:300},navigate_app:{command:'god_eye'},task_status:{},cancel_task:{id:'existing'},web_research:{query:'fixture'},api_catalog:{query:'dogs'},breed_health:{breeds:['Labrador']},integration_status:{},dograh:{action:'call',phoneNumber:'+15551234567'},whatsapp:{action:'send',recipient:'+15551234567',message:'fixture'}};
+ assert.deepEqual(Object.keys(cases).sort(),tools.definitions.map(d=>d.function.name).sort());
+ for(const [name,args]of Object.entries(cases)){const result=await tools.execute(name,args);if(name==='integration_status')assert.ok(!JSON.stringify(result).includes('sensitive-qr'));}
+ assert.equal(calls.find(c=>c.name==='dograh').args[0].confirmed,true);assert.equal(state.notes.length,2);assert.equal(calls.find(c=>c.name==='recall').args[1].semantic,false);
+ state.settings.shareNotes=false;await assert.rejects(tools.execute('search_notes',{query:'x'}),/Enable note sharing/);state.settings.shareMemory=false;await assert.rejects(tools.execute('search_memory',{query:'x'}),/Enable memory sharing/);
+ await assert.rejects(tools.execute('cancel_task',{id:'existing'},{runId:'existing'}),/cancel itself/);
+ const abort=new AbortController();abort.abort();await assert.rejects(tools.execute('save_memory',{text:'not saved'},{signal:abort.signal}));
+});
+test('cached API listings remain usable when their online refresh has a warning',async()=>{
+ const tools=createAssistantTools({getState:()=>({}),apiCatalog:()=>({list:async()=>({items:[],catalogCount:5,stale:true,error:'Refresh unavailable'})})});const result=await tools.execute('api_catalog',{query:'fixture'});assert.equal(result.catalogCount,5);assert.equal(result.stale,true);assert.equal(result.error,undefined);assert.equal(result.warning,'Refresh unavailable');
+});

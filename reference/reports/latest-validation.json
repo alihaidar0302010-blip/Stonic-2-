@@ -1,0 +1,62 @@
+{
+  "reference": "references/latest/target.png (user supplied)",
+  "reference_dimensions": [
+    2557,
+    1383
+  ],
+  "latest_official_version": "3.1.19",
+  "public_screenshot_version": "3.1.17",
+  "automated_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "browser_checks": [
+    "Character and avatar controls open",
+    "Voice composer sends via isolated provider",
+    "Visual Hub generates and displays a sandboxed result",
+    "Sandbox excludes script execution and external resources",
+    "No new runtime exceptions observed",
+    "No horizontal overflow at 1461x790"
+  ],
+  "reference_size_geometry": {
+    "viewport": {
+      "width": 1461,
+      "height": 790
+    },
+    "left": {
+      "x": 11.4286,
+      "y": 35.4286,
+      "width": 262.9554,
+      "height": 749.1429
+    },
+    "avatar": {
+      "x": 647.0983,
+      "y": 65.1429,
+      "width": 322.4286,
+      "height": 323.2857
+    },
+    "visual_hub": {
+      "x": 283.5268,
+      "y": 402.1429,
+      "width": 711.1429,
+      "height": 382.4286
+    },
+    "right": {
+      "x": 1003.8126,
+      "y": 35.4286,
+      "width": 445.9018,
+      "height": 749.1429
+    }
+  },
+  "original_source": {
+    "verified": 293,
+    "modified": 0
+  },
+  "limits": [
+    "Listening and Terminate states require real microphone recording.",
+    "Real provider calls still need user credentials.",
+    "Private Stonic services are not connected.",
+    "Live news, event markers and saved library content vary from the reference image."
+  ],
+  "preview": "http://127.0.0.1:9130/"
+}

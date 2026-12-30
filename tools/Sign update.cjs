@@ -1,0 +1,3 @@
+// Usage: node "tools/Sign update.cjs" 0.2.0 https://your-host/Stonic-2.zip archive.zip private-key.pem manifest.json
+// Generate an Ed25519 keypair separately and keep the private key outside this project.
+const fs=require('node:fs'),crypto=require('node:crypto');const[version,url,archive,key,output]=process.argv.slice(2);if(!output){console.error('Usage: version https-url archive.zip private-key.pem manifest.json');process.exit(1);}const sha256=crypto.createHash('sha256').update(fs.readFileSync(archive)).digest('hex');const signature=crypto.sign(null,Buffer.from(version+'\n'+url+'\n'+sha256),fs.readFileSync(key)).toString('base64');fs.writeFileSync(output,JSON.stringify({version,url,sha256,signature},null,2));
