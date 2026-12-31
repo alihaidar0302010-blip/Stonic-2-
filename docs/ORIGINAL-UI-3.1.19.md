@@ -46,12 +46,12 @@ Visual Hub reads the existing local library, displays interactive HTML in the or
 
 ### Remaining differences
 
-- The small Satellite panel keeps its original globe-preview role. **Expand** opens the bundled God's Eye View console, whose 28 layer modules and full control panels run locally from `features/gods-eye-view`. Provider keys are stored in Stonic's encrypted vault and passed only to the local console process; saving a key requires restarting that process. The separate World Monitor website is optional and remains an external service.
+- The Satellite panel uses an OpenStreetMap preview and provides a link to the full map. The bundled God's Eye console and its settings page have been removed.
 - Agent Town now loads the original bundled 0.4.1 office, sprites and controls inside its original 3.1.19 host. Its task connection uses the independent Stonic executor and review gates, as described below.
 - Floating and Windows living wallpaper now reuse the original local presence manager and renderers, as detailed below.
 - Agent tasks now expose the saved browser workflows, workspace search, approved desktop operations, shared Stonic skills and Visual Hub creation/revision through the existing review card. The browser profile remains isolated from the user's normal Edge profile.
 - The Voice settings panel can select the bundled Hermes speech output. Continuous listening remains Stonic's recovered Pipecat/Gemini voice engine; Hermes' separate CLI voice recorder is not used by Stonic's active call path.
-- Original hosted visual-designer tools, private Stonic accounts, cloud billing, hosted remote/support services and vendor updates are not included in the local renderer/runtime source. Local visual generation and the bundled God's Eye console remain available with the owner's providers. Profile status truthfully says Local profile, and account management opens the project's own AI connections.
+- Original hosted visual-designer tools, private Stonic accounts, cloud billing, hosted remote/support services and vendor updates are not included in the local renderer/runtime source. Local visual generation remains available with the owner's providers. Profile status truthfully says Local profile, and account management opens the project's own AI connections.
 - Advanced controls is retained for services whose original configuration screens are not connected yet.
 
 ### Validation

@@ -2,7 +2,7 @@
 (() => {
  const token=document.querySelector('meta[name="workspace-token"]').content;
  const listeners=new Map(),keys=new Map(),unsupported=new Set();let zoom=1;let data,profileDraft={},originalConfig={},persona={},effort='medium',featureEventsController=null;
- const satelliteFrames=new Set(),computerEventsSeen=new Set();let satelliteConsoleMode=false;
+ const computerEventsSeen=new Set();
  const workListeners=new Set();let work=[];
  async function api(route,body,method=body===undefined?'GET':'POST'){
   const response=await fetch('/api/'+route,{method,headers:{'x-workspace-token':token,'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});const value=await response.json();if(!response.ok){const error=new Error(value.error||'Request failed.');error.code=value.code;error.chatId=value.chatId;throw error;}return value;
@@ -29,19 +29,6 @@
   if(featureEventsController===controller)featureEventsController=null;
  }
  window.addEventListener?.('pagehide',()=>featureEventsController?.abort(),{once:true});
- document.addEventListener?.('click',event=>{
-  const button=event.target instanceof Element?event.target.closest('button'):null;if(!button)return;
-  const expanded=button.getAttribute('title')==='Expand to full screen';
-  const exited=satelliteConsoleMode&&button.textContent.trim()==='Exit';
-  if(!expanded&&!exited)return;
-  satelliteConsoleMode=expanded;
-  const frame=[...satelliteFrames].filter(candidate=>candidate.isConnected).at(-1);
-  if(frame)setTimeout(()=>{if(!frame.isConnected)return;void frame.setGodsEyeMode?.(satelliteConsoleMode).then(()=>{
-   const address=[...document.querySelectorAll('input')].find(input=>input.placeholder==='Enter URL and press Enter…');
-   const setter=address&&Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')?.set;
-   if(setter){setter.call(address,frame.src);address.dispatchEvent(new Event('input',{bubbles:true}));}
-  });},80);
- },true);
  const nativeSubscriptions=new Map();
  function close(){if(parent!==window)parent.postMessage({type:'stonic-original-close'},location.origin);else location.href='/';}
  function screen(name,tab){if(parent!==window)parent.postMessage({type:'stonic-original-screen',screen:name,tab},location.origin);else location.href='/__original/screen?screen='+encodeURIComponent(name)+'&tab='+encodeURIComponent(tab||'engine');}
@@ -242,43 +229,17 @@
  };
  bridge.satelliteView=()=>{
   const frame=document.createElement('iframe');
-  frame.title="God's Eye View — live global map";
-   let fullConsole=false;satelliteFrames.add(frame);
-  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-downloads allow-popups');
-  const src=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'src');
-  let generation=0;
-  const loadWorldView=async()=>{
-   const ticket=++generation;let failure=null;
-   for(let attempt=0;attempt<90;attempt++){
-    if(ticket!==generation)return;
-    try{
-     const response=await fetch('/__world-view-url',{headers:{'x-workspace-token':token},cache:'no-store'});
-     const result=await response.json().catch(()=>({}));
-     if(response.ok&&result?.url){
-      const url=new URL(result.url);
-      if(url.protocol!=='http:'||url.hostname!=='127.0.0.1'||!Number(url.port))throw new Error('The local World View address is invalid.');
-      if(ticket!==generation)return;
-       const base=url.href.replace(/\/?$/,'/');
-       src.set.call(frame,fullConsole?base+'?embed=full':base+'?embed=1#lat=25&lon=75&alt=12000000&heading=0&pitch=-90&roll=0&style=normal&map=esri-imagery');
-      return;
-     }
-     failure=new Error(result.error||'The local World View server is unavailable.');
-     if(![502,503,504].includes(response.status))break;
-    }catch(error){failure=error;}
-    if(attempt<89)await new Promise(resolve=>setTimeout(resolve,500));
-   }
-   if(ticket===generation)src.set.call(frame,'/__demo/world-view-offline.html?reason='+encodeURIComponent(String(failure?.message||'Map service unavailable').slice(0,180)));
-  };
-  Object.defineProperty(frame,'src',{get:()=>src.get.call(frame),set:()=>{void loadWorldView();}});
-  frame.reload=()=>{void loadWorldView();};
-  frame.setGodsEyeMode=expanded=>{fullConsole=expanded===true;return loadWorldView();};
+  frame.title='Stonic satellite map';
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+  const localMap='/__demo/original-satellite.html',nativeSrc=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'src');
+  nativeSrc.set.call(frame,localMap);
+  Object.defineProperty(frame,'src',{get:()=>nativeSrc.get.call(frame),set:()=>nativeSrc.set.call(frame,localMap)});
+  frame.reload=()=>nativeSrc.set.call(frame,localMap);
   frame.canGoBack=()=>false;frame.canGoForward=()=>false;frame.executeJavaScript=()=>Promise.resolve();
-  frame.setZoomFactor=()=>{};frame.requestFullscreen=()=>frame.setGodsEyeMode(true);
+  frame.setZoomFactor=()=>{};
   frame.addEventListener('load',()=>{frame.dispatchEvent(new Event('did-stop-loading'));frame.dispatchEvent(new Event('dom-ready'));});
   return frame;
- };
- bridge.reloadWorldViews=()=>Promise.all([...satelliteFrames].filter(frame=>frame.isConnected).map(frame=>frame.reload()));
- bridge.townView=()=>{
+ }; bridge.townView=()=>{
   const frame=document.createElement('iframe');frame.title='Original Agent Town';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
   frame.reload=()=>{frame.src='/__town/';};
   frame.executeJavaScript=async source=>{

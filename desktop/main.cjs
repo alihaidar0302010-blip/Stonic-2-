@@ -3,14 +3,14 @@ startupTrace('entry');
 const {app,BrowserWindow,ipcMain,Tray,Menu,globalShortcut,Notification,powerMonitor,dialog,shell,desktopCapturer,session,nativeImage}=require('electron');
 startupTrace('electron loaded');
 const {spawn}=require('node:child_process');
-const net=require('node:net');
+
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {checkUpdate,downloadUpdate}=require('./updates.cjs');
 const {createOriginalPresence}=require('./original-presence.cjs');
 const {createOriginalAwareness}=require('./original-awareness.cjs');
 startupTrace('services loaded');
 const root=path.resolve(__dirname,'..');app.setName('Stonic 2');app.setPath('userData',path.join(root,'data','desktop'));
-let main,tray,backend,worldViewProcess,worldViewWindow,worldViewUrl='',worldViewStart=null,worldViewError='',origin,token,presence,awareness,quitting=false,presenceTimer,updateTimer,shutdownStarted=false,nativeLocked=true,presenceChecking=false,computerPhase='idle';const secret=crypto.randomBytes(32).toString('hex');
+let main,tray,backend,origin,token,presence,awareness,quitting=false,presenceTimer,updateTimer,shutdownStarted=false,nativeLocked=true,presenceChecking=false,computerPhase='idle';const secret=crypto.randomBytes(32).toString('hex');
 const nativeFile=path.join(root,'data','desktop','settings.json');let settings={awareness:false,launchAtLogin:false,shortcut:'CommandOrControl+Alt+Space',floating:false};try{Object.assign(settings,JSON.parse(fs.readFileSync(nativeFile,'utf8')));}catch{}
 startupTrace('settings loaded');
 function persist(){fs.mkdirSync(path.dirname(nativeFile),{recursive:true});fs.writeFileSync(nativeFile,JSON.stringify(settings,null,2));}
@@ -22,46 +22,6 @@ function floating(){if(!presence)return;if(presence.getState().overlay){presence
 function protect(win){win.webContents.setWindowOpenHandler(({url})=>{if(/^https?:\/\//.test(url))void shell.openExternal(url);return{action:'deny'};});win.webContents.on('will-navigate',(event,url)=>{if(new URL(url).origin!==origin){event.preventDefault();if(/^https?:\/\//.test(url))void shell.openExternal(url);}});}
 function shortcuts(){globalShortcut.unregisterAll();globalShortcut.register(settings.shortcut,()=>main?.webContents.send('native:event',{type:'toggle-voice'}));globalShortcut.register('CommandOrControl+Alt+S',show);globalShortcut.register('CommandOrControl+Alt+F',floating);globalShortcut.register('CommandOrControl+Alt+Escape',stop);}
 function startContext(){awareness?.configure({enabled:settings.awareness===true});}
-async function availableLocalPort(){const server=net.createServer();await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});const port=server.address().port;await new Promise(resolve=>server.close(resolve));return port;}
-async function startWorldView(parentOrigin){
-  const folder=path.join(root,'features','gods-eye-view'),node=path.join(root,'extensions','node.exe'),vite=path.join(folder,'node_modules','vite','bin','vite.js');
-  if(!fs.existsSync(vite)||!fs.existsSync(node))return'';
-  const port=await availableLocalPort();
-  const providerState=await call('features/world-view/providers/environment');if(providerState.error)throw new Error(providerState.error);const providerEnv=providerState.env&&typeof providerState.env==='object'?providerState.env:{};
-  const env={PATH:process.env.PATH||'',SYSTEMROOT:process.env.SYSTEMROOT||'',WINDIR:process.env.WINDIR||'',TEMP:process.env.TEMP||'',TMP:process.env.TMP||'',APPDATA:process.env.APPDATA||'',LOCALAPPDATA:process.env.LOCALAPPDATA||'',USERPROFILE:process.env.USERPROFILE||'',...providerEnv,HOST:'127.0.0.1',PORT:String(port),GEV_ALLOWED_HOSTS:'127.0.0.1',GEV_EMBED_FRAME_ANCESTORS:parentOrigin};
-  worldViewUrl=`http://127.0.0.1:${port}/`;
-  const pointer=path.join(root,'data','desktop','world-view.json');
-  let output='',childError=null;
-  try{worldViewProcess=spawn(node,[vite,'--host','127.0.0.1','--port',String(port),'--strictPort'],{cwd:folder,windowsHide:true,env,stdio:['ignore','pipe','pipe']});}
-  catch(error){worldViewUrl='';throw error;}
-  const child=worldViewProcess,attemptUrl=worldViewUrl;const invalidate=reason=>{if(worldViewProcess!==child)return;worldViewProcess=null;worldViewUrl='';worldViewError=reason;try{fs.rmSync(pointer,{force:true});}catch{}main?.webContents.send('native:event',{type:'world-view-error',message:reason});};
-  const collect=chunk=>{output=(output+chunk.toString()).slice(-12000);};
-  worldViewProcess.stdout.on('data',collect);worldViewProcess.stderr.on('data',collect);
-  worldViewProcess.once('error',error=>{childError=error;invalidate('World View could not start. Restart it from Settings → God’s Eye View.');});
-  worldViewProcess.once('exit',(code)=>{childError=new Error(`World View stopped (${code}).`);invalidate('World View stopped. Restart it from Settings → God’s Eye View.');});
-  for(let attempt=0;attempt<120;attempt++){
-    if(childError){if(child.exitCode===null&&!child.killed)child.kill();invalidate(childError.message);throw new Error(`${childError.message} ${output.slice(-1500)}`);}
-    try{const response=await fetch(attemptUrl+'?embed=1',{signal:AbortSignal.timeout(800)});if(response.ok){await response.body?.cancel();fs.mkdirSync(path.dirname(pointer),{recursive:true});if(worldViewProcess!==child)throw new Error('World View startup was stopped.');fs.writeFileSync(pointer,JSON.stringify({url:attemptUrl,updatedAt:Date.now()}));return attemptUrl;}}catch{}
-    await new Promise(resolve=>setTimeout(resolve,250));
-  }
-  if(child.exitCode===null&&!child.killed)child.kill();invalidate('World View did not become ready. Restart it from Settings → God’s Eye View.');throw new Error(`World View did not become ready. ${output.slice(-1500)}`);
-}
-async function openWorldView(){
-  if(worldViewStart)await worldViewStart;
-  if(!worldViewUrl)throw new Error('God’s Eye View is not ready. Restart it from Settings → God’s Eye View.');
-  // The console belongs to the Stonic workspace, including native/voice opens.
-  if(worldViewWindow&&!worldViewWindow.isDestroyed())worldViewWindow.close();
-  worldViewWindow=null;show();
-  main?.webContents.send('native:event',{type:'world-view/open',url:worldViewUrl});
-  return{ok:true,url:worldViewUrl,embedded:true};
-}
-async function restartWorldView(){
-  if(worldViewStart)await worldViewStart.catch(()=>{});
-  if(worldViewWindow&&!worldViewWindow.isDestroyed())worldViewWindow.destroy();worldViewWindow=null;
-  const previous=worldViewProcess;worldViewProcess=null;worldViewUrl='';if(previous&&previous.exitCode===null)previous.kill();
-  worldViewError='';worldViewStart=startWorldView(origin).catch(error=>{worldViewUrl='';worldViewError=String(error.message||error).slice(0,2000);throw error;});
-  const url=await worldViewStart;if(!url)throw new Error('God’s Eye View could not start. Check the bundled feature dependencies and restart Stonic 2.');return{ok:true,url};
-}
 async function syncPresenceSafety(){
   if(presenceChecking||quitting||!presence)return;presenceChecking=true;
   try{const lock=await call('features/lock/status');if(typeof lock.locked!=='boolean')throw Error('Lock status unavailable.');nativeLocked=lock.locked;presence.setLocked(nativeLocked);if(!nativeLocked&&presence.prefs.enabled){const computer=await call('computer/status');computerPhase=computer.running?'running':computer.phase||'idle';}}
@@ -76,9 +36,7 @@ async function boot(){
   fs.mkdirSync(path.join(root,'data','desktop'),{recursive:true});fs.writeFileSync(path.join(root,'data','desktop','session.json'),JSON.stringify({url:origin,pid:process.pid,startedAt:new Date().toISOString()}));
   settings.backendPort=Number(new URL(origin).port);persist();
   const page=await(await fetch(origin)).text();token=page.match(/name="workspace-token" content="([a-f0-9]+)"/)?.[1];if(!token)throw new Error('The workspace did not provide its session token.');
-  try{fs.rmSync(path.join(root,'data','desktop','world-view.json'),{force:true});}catch{}
-  worldViewError='';worldViewStart=startWorldView(origin).catch(error=>{worldViewUrl='';worldViewError=String(error.message||error).slice(0,2000);try{fs.appendFileSync(path.join(root,'data','desktop','startup.stderr.log'),'[God’s Eye] '+worldViewError+'\n');}catch{}return'';});
-  session.defaultSession.setPermissionRequestHandler((contents,permission,callback,details)=>{let requested='';try{requested=new URL(details.requestingUrl||contents.getURL()).origin;}catch{}const allowedOrigins=[origin,...(worldViewUrl?[new URL(worldViewUrl).origin]:[])];callback(allowedOrigins.includes(requested)&&['media','display-capture','notifications'].includes(permission));});
+  session.defaultSession.setPermissionRequestHandler((contents,permission,callback,details)=>{let requested='';try{requested=new URL(details.requestingUrl||contents.getURL()).origin;}catch{}callback(requested===origin&&['media','display-capture','notifications'].includes(permission));});
   session.defaultSession.setDisplayMediaRequestHandler(async(request,callback)=>{try{if(new URL(request.frame.url).origin!==origin)return callback({});const sources=await desktopCapturer.getSources({types:['screen','window']});const shown=sources.slice(0,8);const result=await dialog.showMessageBox(main,{type:'question',title:'Share a screen or window',message:'Choose what Stonic can preview.',buttons:[...shown.map(s=>s.name),'Cancel'],cancelId:shown.length});callback(result.response<shown.length?{video:shown[result.response]}:{});}catch{callback({});}});
   presence=createOriginalPresence({root,userDataDir:app.getPath('userData'),origin:()=>origin,isLocked:()=>nativeLocked,initialPrefs:{enabled:settings.floating,size:settings.floatingSize},onPrefs:prefs=>{settings.floating=prefs.enabled;settings.floatingSize=prefs.size;persist();}});presence.registerIpc();presence.watchScreenAgent({getState:()=>({phase:computerPhase})});
   awareness=createOriginalAwareness({root,userDataDir:app.getPath('userData'),sendContext:input=>call('features/native/context',input),emit:event=>main?.webContents.send('native:event',{type:'awareness',event})});
@@ -93,10 +51,6 @@ async function boot(){
 ipcMain.handle('stonic:native',async(event,action,input={})=>{trusted(event);
   if(action==='companion/stop'){stop();return{ok:true};}if(action==='companion/hide'){presence?.setPrefs({enabled:false});return{ok:true};}if(action==='voice/toggle'){main?.webContents.send('native:event',{type:'toggle-voice'});return{ok:true};}if(action==='voice/interrupt'){main?.webContents.send('native:event',{type:'interrupt'});return{ok:true};}
   if(action==='status')return{...settings,floating:presence?.prefs.enabled===true,floatingSize:presence?.prefs.size||'m',presence:presence?.getState(),awarenessStatus:awareness?.status(),version:app.getVersion(),native:true};
-  if(action==='world-view/url'){if(worldViewStart)await worldViewStart;return{url:worldViewUrl};}
-  if(action==='world-view/open')return openWorldView();
-  if(action==='world-view/restart'){const result=await restartWorldView();main?.webContents.send('native:event',{type:'world-view/restarted',url:result.url});return result;}
-  if(action==='world-view/close'){main?.webContents.send('native:event',{type:'world-view/close'});if(worldViewWindow&&!worldViewWindow.isDestroyed())worldViewWindow.close();return{ok:true};}
   if(action==='presence/preferences')return presence?.setPrefs({enabled:typeof input.enabled==='boolean'?input.enabled:undefined,size:['s','m','l'].includes(input.size)?input.size:undefined,wallpaper:typeof input.wallpaper==='boolean'?input.wallpaper:undefined})||{ok:false};
   if(action==='awareness/status')return awareness.status();
   if(action==='awareness/snapshot')return awareness.snapshot();
@@ -149,5 +103,5 @@ ipcMain.handle('stonic:native',async(event,action,input={})=>{trusted(event);
 });
 startupTrace('requesting instance lock');
 if(!app.requestSingleInstanceLock()){startupTrace('secondary instance');app.quit();}else{startupTrace('primary instance');app.on('second-instance',show);app.whenReady().then(()=>{startupTrace('ready');return boot();}).catch(error=>{startupTrace('boot error: '+error.name+': '+error.message); dialog.showErrorBox('Stonic 2 could not start',error.message);quitting=true;app.quit();});}
-app.on('before-quit',event=>{quitting=true;clearInterval(presenceTimer);clearInterval(updateTimer);globalShortcut.unregisterAll();presence?.close();if(worldViewWindow&&!worldViewWindow.isDestroyed())worldViewWindow.destroy();if(!shutdownStarted&&backend&&origin&&token){event.preventDefault();shutdownStarted=true;Promise.race([Promise.resolve(awareness?.close()).then(()=>call('native/shutdown',{})),new Promise(resolve=>setTimeout(resolve,12000))]).catch(()=>{}).finally(()=>{worldViewProcess?.kill();backend?.kill();app.exit(0);});}else{void awareness?.close();worldViewProcess?.kill();backend?.kill();}});
+app.on('before-quit',event=>{quitting=true;clearInterval(presenceTimer);clearInterval(updateTimer);globalShortcut.unregisterAll();presence?.close();if(!shutdownStarted&&backend&&origin&&token){event.preventDefault();shutdownStarted=true;Promise.race([Promise.resolve(awareness?.close()).then(()=>call('native/shutdown',{})),new Promise(resolve=>setTimeout(resolve,12000))]).catch(()=>{}).finally(()=>{backend?.kill();app.exit(0);});}else{void awareness?.close();backend?.kill();}});
 app.on('window-all-closed',()=>{if(!quitting){quitting=true;app.quit();}});

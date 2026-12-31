@@ -15,8 +15,7 @@ function createOriginalUi(root){
   source=replaceOnce(source,'new URL("ticker.worker-CVyXeOnM.js",import.meta.url)','new URL("/assets/ticker.worker-CVyXeOnM.js",import.meta.url)');
   source=source.replaceAll('"logo_withoutbackground.png"','"/logo_withoutbackground.png"');
   source=source.replaceAll('"audio/','"/audio/');
-  // Keep the original satellite chrome, with a browser-compatible local viewport.
-  source=replaceOnce(source,'children:"Stonic Monitor"','children:n?"God’s Eye View":"Stonic Monitor"');
+  // Keep the original satellite map in a browser-compatible local iframe.
   source=replaceOnce(source,'document[Y(495)]("webview")','window.__originalBridge.satelliteView()');
   source=replaceOnce(source,'document[W(504)]("webview")','window.__originalBridge.townView()');
   source=replaceOnce(source,'async function $v({showDetails:x}={}){const t=If;','async function $v({showDetails:x}={}){window.__originalBridge.screen("settings","subscription");return;const t=If;');

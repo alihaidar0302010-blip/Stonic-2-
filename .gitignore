@@ -2,8 +2,6 @@ node_modules/
 runtime/
 extensions/scrapling-venv/
 data/
-!features/gods-eye-view/src/data/
-!features/gods-eye-view/src/data/**
 logs/
 __pycache__/
 *.pyc

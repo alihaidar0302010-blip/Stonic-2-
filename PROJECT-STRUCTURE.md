@@ -5,16 +5,15 @@
 - Start Stonic 2 Browser.cmd — browser-only launcher
 - package.json / package-lock.json — exact dependencies and commands
 - preview.cjs — local HTTP host
-- frontend/ — editable interface, feature settings, live voice, local face recognition, particles, SAT-LINK host, Agent Town, gestures, companion and remote phone UI
+- frontend/ — editable interface, feature settings, live voice, local face recognition, particles, OpenStreetMap panel, Agent Town, gestures, companion and remote phone UI
 - backend/ — persistent workspace, feature APIs, reviewed agent tools, original memory integration, Face Lock, encrypted storage, voice/wake sidecars, phone gateway, WhatsApp and document parsing
 - backend/providers/ — independent ChatGPT OAuth registration, encrypted accounts, token renewal and Responses adapter
 - backend/catalog/ — recovered original character and awareness presets
 - desktop/ — native windows, tray, hotkeys, notifications, preload and signed updates
-- features/ — reusable recovered runtime sources/plugins and the pinned God’s Eye View full repository
 - extensions/ — independent Node, Vosk and gateway dependencies
 - tests/ — isolated verification and generated audio fixture
 - tools/ — setup, syntax checks and update signing
-- docs/ — setup, feature status, God’s Eye View integration and verification
+- docs/ — setup, feature status and verification
 - data/ — private user data; preserve during updates
 - reference/ — preserved original sources, assets and visual references
 - runtime/desktop/ — preserved original desktop/runtime files

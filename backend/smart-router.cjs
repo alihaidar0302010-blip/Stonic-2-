@@ -12,7 +12,7 @@ const MAX_HISTORY_IMAGE_CHARS = 12000000;
 const MAX_IMAGE_URL_CHARS = 5500000;
 const AGENTS = ['Alice', 'Bob', 'Carol', 'Dave'];
 const STATUSES = new Set(['queued', 'running', 'awaiting_approval', 'done', 'error', 'stopped', 'interrupted']);
-const APP_COMMANDS = new Set(['god_eye', 'settings', 'voice_engine', 'memory', 'characters', 'agents', 'logs', 'visual_hub']);
+const APP_COMMANDS = new Set(['settings', 'voice_engine', 'memory', 'characters', 'agents', 'logs', 'visual_hub']);
 const ACTIONS = new Set(['list_files', 'read_file', 'write_file', 'terminal', 'browser', 'plugin']);
 const ANNOUNCE = new Set(['awaiting_approval', 'done', 'error', 'stopped', 'interrupted']);
 
@@ -52,7 +52,6 @@ function continuedWebResearch(messages) {
 function detectAppCommand(text) {
   const value = String(text || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[.!?]+$/g, '').trim();
   if (!/^\s*(?:please\s+)?(?:open|show|launch|bring\s+up|go\s+to|take\s+me\s+to|switch\s+to|navigate\s+to)\b/.test(value)) return '';
-  if (/\b(?:god'?s?\s*eye|gods?\s*eye|world\s*view|world\s*monitor)\b/.test(value)) return 'god_eye';
   if (/\b(?:voice\s+engine|voice\s+settings)\b/.test(value)) return 'voice_engine';
   if (/\b(?:task\s+logs?|run\s+logs?|logs?)\b/.test(value)) return 'logs';
   if (/\b(?:settings?|preferences?)\b/.test(value)) return 'settings';
@@ -64,7 +63,7 @@ function detectAppCommand(text) {
 }
 
 const APP_COMMAND_ACK = Object.freeze({
-  god_eye: "Opening God’s Eye View.", settings: 'Opening Settings.', voice_engine: 'Opening Voice engine settings.',
+  settings: 'Opening Settings.', voice_engine: 'Opening Voice engine settings.',
   memory: 'Opening Memory.', characters: 'Opening Characters.', agents: 'Opening Agents.',
   logs: 'Opening task logs.', visual_hub: 'Opening the Visual Hub.',
 });

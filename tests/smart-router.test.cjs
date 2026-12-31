@@ -31,7 +31,7 @@ function fixture(t, overrides = {}) {
 
 test('direct Stonic screen commands emit navigation without calling Gemini',async t=>{
   const f=fixture(t);
-  for(const [text,command] of [['Open the God Eye.','god_eye'],['Open voice engine settings.','voice_engine'],['Take me to task logs.','logs']]){
+  for(const [text,command] of [['Open voice engine settings.','voice_engine'],['Take me to task logs.','logs']]){
     const result=await f.router.answer([{role:'user',content:text}]);
     assert.equal(result.command,command);assert.equal(result.message.role,'assistant');
     assert.ok(f.events.some(event=>event.type==='assistant.command'&&event.data.command===command));

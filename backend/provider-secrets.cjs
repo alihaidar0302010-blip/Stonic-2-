@@ -4,8 +4,7 @@ const path=require('node:path');
 const secureStore=require('./secure-store.cjs');
 
 const SLOTS=['gemini','elevenlabs','voice','chat','computer'];
-const INTERNAL_SLOTS=['dograh','godseye'];
-const ALL_SLOTS=[...SLOTS,...INTERNAL_SLOTS];
+const ALL_SLOTS=[...SLOTS,'dograh'];
 const VOICE_KEYS=['gemini','gemini_backup','anthropic','groq','openrouter'];
 const plain=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const copy=value=>value===undefined?null:structuredClone(value);
@@ -20,15 +19,6 @@ function normalize(slot,value){
   if(slot==='voice'){
     const result={};
     for(const name of VOICE_KEYS){const item=name==='gemini_backup'&&value[name]===undefined?value.geminiBackup:value[name];if(item!==undefined&&item!==null&&item!=='')result[name]=secret(item);}
-    return Object.keys(result).length?result:null;
-  }
-  if(slot==='godseye'){
-    if(!plain(value))invalid();
-    const result={};
-    for(const [name,item] of Object.entries(value)){
-      if(!/^[A-Z][A-Z0-9_]{1,100}$/.test(name))invalid();
-      result[name]=secret(item);
-    }
     return Object.keys(result).length?result:null;
   }
   if(slot==='computer')return{key:secret(value.key)};

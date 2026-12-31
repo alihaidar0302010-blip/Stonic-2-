@@ -1,7 +1,7 @@
 const fs=require('node:fs');
 const fsp=require('node:fs/promises');
 const path=require('node:path');
-const {pathToFileURL}=require('node:url');
+
 const crypto=require('node:crypto');
 const {taskDialogue}=require('./task-dialogue.cjs');
 const {normalizeCommand}=require('./command-intent.cjs');
@@ -61,9 +61,9 @@ function persistedAgentConfig(value,fail){
   const result=clean(value)||{};if(Buffer.byteLength(JSON.stringify(result))>30000)fail('Keep original agent settings under 30 KB.');return result;
 }
 function createFeatureSuite({root,dataDir,provider,taskProvider=provider,upstream,getState,saveWorkspace,saveSharedSkill,skillFolders,answerConversation,saveVoiceTranscript,body,json,fetchImpl=fetch,voiceFactory=createOriginalVoice,secrets,computer}){
-  const events=createEventBus(),file=path.join(dataDir,'features.json');let writes=Promise.resolve(),nativeContext=null,lastWorld=0;const fired=new Set(),calls=new Map(),localVoiceSessions=new Map();const activeLocalCalls=()=>{for(const[id,at]of localVoiceSessions)if(Date.now()-at>65000)localVoiceSessions.delete(id);return localVoiceSessions.size;};
-   const defaults={version:1,settings:{smartEnabled:true,geminiModel:'gemini-3.8-flash',webResearchEnabled:true,autoMemory:false,semanticRecall:false,maxBackgroundRequestsPerHour:8,voiceMode:'compatible',assistantDisplayMode:'standard',speechEngine:'elevenlabs',hermesVoice:'en-US-AriaNeural',taskEngine:'stonic',originalAgentConfig:{},elevenLabsEnabled:true,elevenLabsVoiceId:'JBFqnCBsd6RMkjVDRZzb',elevenLabsModel:'eleven_flash_v2_5',realtimeModel:'gpt-realtime-mini',realtimeVoice:'marin',ttsModel:'',ttsVoice:'',wakeName:'hey stonic',awareness:false,shareDesktopContext:false,proactive:false,workspacePath:'',agentInstructions:'',plugins:[],worldLayers:['earthquakes','news'],worldAlerts:false,remoteEnabled:false,updateManifest:'',updatePublicKey:'',scraplingEnabled:false,dograhBaseUrl:'https://api.dograh.com/api/v1',dograhDashboardUrl:'https://app.dograh.com',dograhTriggerUuid:''},profile:{name:'',location:'',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone},runs:[],visuals:[],devices:[],alerts:[]};
-  let state=defaults;if(fs.existsSync(file)){const saved=JSON.parse(fs.readFileSync(file,'utf8'));state={...defaults,...saved,settings:{...defaults.settings,...saved.settings,smartEnabled:true,realtimeModel:String(saved.settings?.realtimeModel||defaults.settings.realtimeModel).trim()||defaults.settings.realtimeModel}};delete state.settings.brainMode;delete state.settings.localBrainThreads;delete state.settings.localBrainMaxTokens;}
+  const events=createEventBus(),file=path.join(dataDir,'features.json');let writes=Promise.resolve(),nativeContext=null;const fired=new Set(),calls=new Map(),localVoiceSessions=new Map();const activeLocalCalls=()=>{for(const[id,at]of localVoiceSessions)if(Date.now()-at>65000)localVoiceSessions.delete(id);return localVoiceSessions.size;};
+   const defaults={version:1,settings:{smartEnabled:true,geminiModel:'gemini-3.8-flash',webResearchEnabled:true,autoMemory:false,semanticRecall:false,maxBackgroundRequestsPerHour:8,voiceMode:'compatible',assistantDisplayMode:'standard',speechEngine:'elevenlabs',hermesVoice:'en-US-AriaNeural',taskEngine:'stonic',originalAgentConfig:{},elevenLabsEnabled:true,elevenLabsVoiceId:'JBFqnCBsd6RMkjVDRZzb',elevenLabsModel:'eleven_flash_v2_5',realtimeModel:'gpt-realtime-mini',realtimeVoice:'marin',ttsModel:'',ttsVoice:'',wakeName:'hey stonic',awareness:false,shareDesktopContext:false,proactive:false,workspacePath:'',agentInstructions:'',plugins:[],remoteEnabled:false,updateManifest:'',updatePublicKey:'',scraplingEnabled:false,dograhBaseUrl:'https://api.dograh.com/api/v1',dograhDashboardUrl:'https://app.dograh.com',dograhTriggerUuid:''},profile:{name:'',location:'',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone},runs:[],visuals:[],devices:[]};
+  let state=defaults;if(fs.existsSync(file)){const saved=JSON.parse(fs.readFileSync(file,'utf8'));state={...defaults,...saved,settings:{...defaults.settings,...saved.settings,smartEnabled:true,realtimeModel:String(saved.settings?.realtimeModel||defaults.settings.realtimeModel).trim()||defaults.settings.realtimeModel}};delete state.settings.brainMode;delete state.settings.localBrainThreads;delete state.settings.localBrainMaxTokens;delete state.settings.worldLayers;delete state.settings.worldAlerts;delete state.worldSeen;delete state.alerts;}
   const recoveredRuns=recoverInterruptedRuns(state.runs);
   const repairedHermesRuns=state.runs.filter(repairLegacyRun).length;
   const save=()=>{const value=JSON.stringify(state,null,2);writes=writes.catch(()=>{}).then(async()=>{await fsp.writeFile(file+'.tmp',value,{mode:0o600});await fsp.rename(file+'.tmp',file);});return writes;};
@@ -82,10 +82,6 @@ function createFeatureSuite({root,dataDir,provider,taskProvider=provider,upstrea
   const savedGemini=secrets?.get('gemini')||secrets?.get('voice')?.gemini||'';
   if(savedGemini)gemini.configure({apiKey:savedGemini,model:state.settings.geminiModel||'gemini-3.8-flash'});
   function rememberGemini(key){if(key){secrets?.set('gemini',key);gemini.configure({apiKey:key,model:state.settings.geminiModel||'gemini-3.8-flash'});}else{secrets?.remove('gemini');gemini.clear();}}
-  let worldProviderEnv=secrets?.get('godseye')||{};if(!worldProviderEnv||typeof worldProviderEnv!=='object'||Array.isArray(worldProviderEnv))worldProviderEnv={};
-  let worldKeyCorePromise;
-  function worldKeyCore(){if(!worldKeyCorePromise)worldKeyCorePromise=import(pathToFileURL(path.join(root,'features','gods-eye-view','src','keySetupCore.mjs')).href);return worldKeyCorePromise;}
-  async function worldProviderStatus(){const core=await worldKeyCore(),effective={...process.env,...worldProviderEnv},status=core.keySetupStatus(effective);return{...status,keys:status.keys.map(key=>({...key,managed:key.set&&key.envVars.every(name=>worldProviderEnv[name])?'stonic':key.set?'external':null}))};}
   async function appendTaskChatUpdate(run){
     if(!run||!/^[-a-f0-9]{36}$/i.test(run.chatId||'')||run.chatStatus===run.status)return;
     const chat=getState().chats?.find(item=>item.id===run.chatId&&!item.deletedAt);if(!chat)return;
@@ -214,7 +210,6 @@ function createFeatureSuite({root,dataDir,provider,taskProvider=provider,upstrea
     for(const[id,peer]of phonePeers)if(Date.now()-peer.heartbeat>45000)void phoneEnd(peer.owner,id);
     for(const[id,entry]of calls)if(Date.now()-entry.heartbeat>45000)void endCall(id);
     if(lock.isLocked())return;
-    if(state.settings.worldAlerts&&Date.now()-lastWorld>300000){lastWorld=Date.now();try{const response=await fetchImpl('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson',{signal:AbortSignal.timeout(15000),redirect:'error'});if(!response.ok)throw new Error('USGS returned HTTP '+response.status);const value=await response.json();const known=new Set(state.worldSeen||[]);for(const item of value.features||[]){if(!known.has(item.id)&&state.worldSeen){const alert={id:item.id,text:'Earthquake M'+item.properties.mag+' · '+item.properties.place,url:item.properties.url,at:new Date(item.properties.time).toISOString()};state.alerts.unshift(alert);emit('world.alert',alert);}known.add(item.id);}state.worldSeen=[...known].slice(-1000);state.alerts=state.alerts.slice(0,200);await save();}catch(error){emit('world.error',{message:error.message});}}
     for(const item of memory.core.dueIntentions({surface:false}).items||[]){if(item.created_by==='user'||fired.has(item.id))continue;fired.add(item.id);emit('reminder.due',{id:item.id,text:item.what_original||item.what_en||item.what||'A reminder is due.'});}
     await awareness.tick();
   }
@@ -247,21 +242,6 @@ function createFeatureSuite({root,dataDir,provider,taskProvider=provider,upstrea
     else if(route==='voice/offline/check'&&method==='POST'){const controller=new AbortController();res.once('close',()=>{if(!res.writableEnded)controller.abort();});result=await offlineSpeech.check({signal:controller.signal});}
     else if(['voice/offline/transcribe','voice/offline/speak'].includes(route)&&method==='POST'){const controller=new AbortController();res.once('close',()=>{if(!res.writableEnded)controller.abort();});result=await diagnostics.measure(route.endsWith('transcribe')?'transcription':'speech',()=>route.endsWith('transcribe')?offlineSpeech.transcribe({...input,signal:controller.signal}):offlineSpeech.speak({...input,signal:controller.signal}));}
     else if(route==='context/complete'&&method==='POST')result=captures.complete(input);
-    else if(route==='world-view/providers'&&method==='GET')result=await worldProviderStatus();
-    else if(route==='world-view/providers'&&method==='POST'){
-      if(!secrets)fail('Secure provider-key storage is unavailable.',503);
-      const core=await worldKeyCore(),checked=core.validateKeySetupUpdates(input);if(!checked.ok)fail(checked.error||'Invalid provider settings.');
-      const next={...worldProviderEnv};for(const [name,value]of Object.entries(checked.updates)){if(value===null)delete next[name];else next[name]=value;}
-      if(Object.keys(next).length)secrets.set('godseye',next);else secrets.remove('godseye');worldProviderEnv=next;result=await worldProviderStatus();
-    }
-    else if(route==='world-view/providers/check'&&method==='POST'){
-      const status=await worldProviderStatus(),key=status.keys.find(item=>item.id===String(input.provider||''));if(!key)fail('Unknown God’s Eye provider.');
-      result=key.set?{state:'manual',message:'Key saved. The live layer checks it when first used; this screen does not send a test request.'}:{state:'invalid',message:'Save the provider key first.'};
-    }
-    else if(route==='world-view/providers/environment'&&method==='GET'){
-      const expected=Buffer.from(String(process.env.STONIC_NATIVE_SECRET||'')),provided=Buffer.from(String(req.headers['x-native-secret']||''));if(!expected.length||provided.length!==expected.length||!crypto.timingSafeEqual(expected,provided))fail('This provider handoff is restricted to the Stonic desktop host.',403);
-      const core=await worldKeyCore(),names=core.knownKeySetupEnvVars(),env={};for(const name of names){const value=worldProviderEnv[name]||process.env[name];if(value)env[name]=value;}result={env};
-    }
     else if(route==='status'&&method==='GET'){
       // Publish a task status together with its local conversation update, even
       // when polling overtakes the asynchronous completion checkpoint.
@@ -347,7 +327,7 @@ function createFeatureSuite({root,dataDir,provider,taskProvider=provider,upstrea
     }
     else if(route==='settings'&&method==='PATCH'){
       const s=state.settings;
-      for(const k of ['autoMemory','semanticRecall','awareness','shareDesktopContext','proactive','worldAlerts','automaticUpdates','clapEnabled','wakeWordEnabled','cameraPreviewEnabled'])if(k in input)s[k]=input[k]===true;
+      for(const k of ['autoMemory','semanticRecall','awareness','shareDesktopContext','proactive','automaticUpdates','clapEnabled','wakeWordEnabled','cameraPreviewEnabled'])if(k in input)s[k]=input[k]===true;
       for(const k of ['realtimeModel','realtimeVoice','ttsModel','ttsVoice','wakeName','workspacePath','agentInstructions','cameraDeviceId','updateManifest','updatePublicKey'])if(k in input)s[k]=String(input[k]).slice(0,k==='agentInstructions'?12000:2000);
       if('assistantDisplayMode' in input){const mode=String(input.assistantDisplayMode);if(!['standard','new','classic','beta'].includes(mode))fail('Choose the New or Classic assistant display.');s.assistantDisplayMode=mode;}
       if('elevenLabsEnabled' in input)s.elevenLabsEnabled=input.elevenLabsEnabled===true;
@@ -364,7 +344,6 @@ function createFeatureSuite({root,dataDir,provider,taskProvider=provider,upstrea
       if('taskReasoningEffort' in input){if(!['low','medium','high','xhigh'].includes(input.taskReasoningEffort))fail('Choose a supported reasoning level.');s.taskReasoningEffort=input.taskReasoningEffort;}
       if(input.voiceMode)s.voiceMode=['compatible','original'].includes(input.voiceMode)?input.voiceMode:'realtime';
       if(input.maxBackgroundRequestsPerHour!=null)s.maxBackgroundRequestsPerHour=Math.max(1,Math.min(60,Number(input.maxBackgroundRequestsPerHour)||8));
-      if(Array.isArray(input.worldLayers))s.worldLayers=input.worldLayers.filter(x=>['earthquakes','news','worldmonitor','weather','flights','ships','fires','conflict'].includes(x));
       if(Array.isArray(input.plugins))s.plugins=input.plugins.slice(0,30).map(p=>({name:String(p.name).slice(0,100),path:String(p.path).slice(0,2000),runtime:p.runtime==='python'?'python':'node',enabled:p.enabled===true}));
       if(input.agentModels&&typeof input.agentModels==='object')s.agentModels=Object.fromEntries(['Alice','Bob','Carol','Dave'].map(name=>[name,String(input.agentModels[name]||'').slice(0,180)]));
       if('originalAgentConfig' in input)s.originalAgentConfig=persistedAgentConfig(input.originalAgentConfig,fail);
@@ -419,7 +398,6 @@ function createFeatureSuite({root,dataDir,provider,taskProvider=provider,upstrea
     else if(route==='voice/turn'&&method==='POST'){const controller=new AbortController();res.once('close',()=>{if(!res.writableEnded)controller.abort();});const history=Array.isArray(input.messages)?input.messages.filter(m=>['user','assistant'].includes(m.role)&&typeof m.content==='string').slice(-24).map(m=>({role:m.role,content:m.content.slice(0,10000)})):[{role:'user',content:String(input.text||'').slice(0,20000)}];const latestUser=[...history].reverse().find(message=>message.role==='user')?.content||'';const sessionId=/^[a-f0-9-]{36}$/i.test(input.sessionId||'')?input.sessionId:undefined;const chatId=/^[a-f0-9-]{36}$/i.test(input.chatId||'')?input.chatId:undefined;const memoryContext=parseQuietCommand(normalizeCommand(latestUser))||parseReminderCommand(normalizeCommand(latestUser))||conversationControls.status().active?'':await relevantMemory(latestUser,{sessionId:chatId||sessionId,channel:'voice'});const response=await mainComplete(voiceConversation(history,chatId),{signal:controller.signal,channel:'voice',reasoningEffort:'low',context:memoryContext,memoryContext,chatId,taskOwner:'stonic'});result={text:response.content,suppressed:response.suppressed===true};}
     else if(route==='voice/tts'&&method==='POST'){if(!elevenLabsStatus().configured)fail('Add your ElevenLabs API key in Settings → Voice engine.',409);const controller=new AbortController(),disconnected=()=>{if(!res.writableEnded)controller.abort();};req.once('aborted',disconnected);res.once('close',disconnected);try{result=await elevenLabs.speak({text:input.text,signal:controller.signal});}finally{req.removeListener('aborted',disconnected);res.removeListener('close',disconnected);}}
     else if(route==='voice/transcript'&&method==='POST'){const messages=Array.isArray(input.messages)?input.messages.slice(-200).filter(m=>['user','assistant'].includes(m.role)&&typeof m.content==='string'):[];const saved=await saveVoiceTranscript({chatId:input.chatId,sessionId:input.sessionId,messages});const captured=memory.append({channel:'voice',sessionId:saved.chatId,characterId:state.settings.characterId,messages:saved.messages||messages});if(saved.added)emit('voice.history-saved',{chatId:saved.chatId,added:saved.added});result={ok:true,chatId:saved.chatId,saved:saved.added,memory:{enabled:state.settings.autoMemory===true,added:captured?.added||0,...(captured?.ok===false?{warning:'Voice chat was saved, but Memory Core could not capture its turns.'}:{})}};}
-    else if(route==='world/alerts'&&method==='GET')result={items:state.alerts};
     else if(route==='wake/start'&&method==='POST'){if(input.confirmed!==true)fail('Enable the microphone to start wake detection.');result=await wake.start();}
     else if(route==='wake/stop'&&method==='POST'){wake.stop();result=wake.status();}
     else if(route==='visuals'&&method==='GET')result={items:state.visuals};

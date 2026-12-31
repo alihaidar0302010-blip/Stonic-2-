@@ -20,9 +20,9 @@ async function setup(t,fetchImpl,initialState){
 test('explicit screen commands work without an AI key and emit local navigation',async t=>{
   const app=await setup(t,async()=>{throw new Error('A local screen command must not call a model provider.');});
   const events=[];app.workspace.features.events.subscribe(event=>events.push(event));
-  const opened=await app.request('chat','POST',{message:'Open the God Eye.'});
-  assert.equal(opened.status,200,JSON.stringify(opened.data));assert.equal(opened.data.message.content,'Opening God’s Eye View.');
-  assert.ok(events.some(event=>event.type==='assistant.command'&&event.data.command==='god_eye'));
+  const opened=await app.request('chat','POST',{message:'Open Settings.'});
+  assert.equal(opened.status,200,JSON.stringify(opened.data));assert.equal(opened.data.message.content,'Opening Settings.');
+  assert.ok(events.some(event=>event.type==='assistant.command'&&event.data.command==='settings'));
   const voice=await app.request('chat','POST',{message:'Open voice engine settings.'});
   assert.equal(voice.status,200);assert.ok(events.some(event=>event.type==='assistant.command'&&event.data.command==='voice_engine'));
 });

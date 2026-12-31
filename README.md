@@ -22,17 +22,16 @@ Preserve `data/` during updates. Provider credentials remain encrypted for this 
 
 ## Windows 10 installation
 
-Use a 64-bit Windows 10 or newer PC with Git for Windows, Node.js 24.14.x, and npm. This Node version satisfies both the root app and God’s Eye View lockfile.
+Use a 64-bit Windows 10 or newer PC with Git for Windows, Node.js 24.14.x, and npm. This Node version satisfies the root app and its bundled local tools.
 
 Allow at least 8 GB of free disk space for dependencies, temporary release downloads, and extraction.
 
-1. Clone the repository and install the locked Node dependencies for Stonic and God’s Eye View:
+1. Clone the repository and install the locked Node dependencies:
 
    ```powershell
    git clone https://github.com/alihaidar0302010-blip/Stonic-2-.git
    cd Stonic-2-
    npm ci
-   npm ci --prefix .\features\gods-eye-view
    ```
 
 2. Download and install the required desktop runtime and recovered original UI assets:

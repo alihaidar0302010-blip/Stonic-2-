@@ -23,7 +23,7 @@ test('offline default answers without cloud credentials, preserves provider sett
 test('local commands need no inference; images and local failures never fall back to cloud',async t=>{
  const a=await app(t);await a.request('features/local-brain/configure','POST',{brainMode:'offline',threads:3,maxTokens:160});
  const reminder=await a.request('chat','POST',{message:'Remind me to drink water after 5 minutes.'});assert.equal(reminder.status,200);assert.match(reminder.data.message.content,/Reminder set/);assert.equal(a.localCalls,0);
- const command=await a.request('chat','POST',{message:'Open the God Eye.'});assert.equal(command.status,200);assert.equal(a.localCalls,0);
+ const command=await a.request('chat','POST',{message:'Open Settings.'});assert.equal(command.status,200);assert.equal(a.localCalls,0);
  const image=await a.request('chat','POST',{message:'Describe this photo.',attachments:[{type:'image',name:'fixture.png',data:'data:image/png;base64,aGVsbG8='}]});assert.equal(image.status,400);assert.match(image.data.error,/not a valid image/);assert.equal(a.localCalls,0);
  a.failLocal=true;const failed=await a.request('chat','POST',{message:'Tell me a fact.'});assert.equal(failed.status,503);assert.match(failed.data.error,/Fixture local failure/);assert.equal(a.cloudCalls,0);
 });

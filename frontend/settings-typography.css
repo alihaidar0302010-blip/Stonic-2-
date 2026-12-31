@@ -1,0 +1,226 @@
+/* Shared typography for standalone and original-window settings pages. */
+.feature-dialog,
+.stonic-settings-content {
+  --settings-accent: #6ee7b7;
+  --settings-heading: #f1f3f5;
+  --settings-body: #d7dbe0;
+  --settings-muted: #a7aeb8;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.feature-dialog .feature-content,
+.stonic-settings-content {
+  color: var(--settings-body);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.feature-dialog .feature-content h3,
+#workspace-dialog.feature-dialog #dialog-body h3,
+.stonic-settings-content h3 {
+  color: var(--settings-heading);
+  font: 600 24px/1.3 Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.45px;
+}
+
+.feature-dialog .feature-content h4,
+#workspace-dialog.feature-dialog #dialog-body h4,
+.stonic-settings-content h4 {
+  color: var(--settings-heading);
+  font: 600 15px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.feature-dialog .feature-content p:not(.feature-error):not(.feature-success):not([role="alert"]):not([role="status"]),
+#workspace-dialog.feature-dialog #dialog-body p:not(.feature-error):not(.feature-success):not([role="alert"]):not([role="status"]),
+.stonic-settings-content p:not([class*="tracking-"]):not([class*="text-emerald"]):not([class*="text-green"]):not([class*="text-rose"]):not([class*="text-red"]):not([class*="text-amber"]):not([role="alert"]):not([role="status"]) {
+  color: var(--settings-muted);
+  font: 400 13px/1.6 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.feature-dialog .feature-content label,
+#workspace-dialog.feature-dialog #dialog-body label,
+.stonic-settings-content label {
+  color: #c9ced5;
+  font: 500 12px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.feature-dialog .feature-content :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+#workspace-dialog.feature-dialog #dialog-body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.stonic-settings-content :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  color: #edf0f2;
+  font: 400 14px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.feature-dialog .feature-content button,
+#workspace-dialog.feature-dialog #dialog-body button,
+.stonic-settings-content button {
+  font: 600 13px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.feature-dialog .feature-content .settings-eyebrow,
+.stonic-settings-content p[class*="tracking-"] {
+  color: var(--settings-accent);
+  font: 700 10px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.feature-dialog .feature-content .feature-muted,
+.feature-dialog .feature-content .setup-step-heading p,
+.feature-dialog .feature-content .voice-provider-heading p,
+.feature-dialog .feature-content .settings-engine-card p {
+  color: var(--settings-muted);
+  font: 400 13px/1.6 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.feature-dialog .feature-content .settings-wide-row small,
+.feature-dialog .feature-content .settings-account-row small,
+.feature-dialog .feature-content .setup-field-help,
+.stonic-settings-content small {
+  color: var(--settings-muted);
+  font: 400 12px/1.55 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.feature-dialog .feature-content .voice-provider-heading h4,
+.feature-dialog .feature-content .integration-provider > header h4,
+#workspace-dialog.feature-dialog #dialog-body .voice-provider-heading h4 {
+  color: var(--settings-heading);
+  font: 600 15px/1.4 Inter, "Segoe UI", Arial, sans-serif !important;
+}
+
+.feature-dialog .feature-content :is(input, select, textarea):focus,
+#workspace-dialog.feature-dialog #dialog-body :is(input, select, textarea):focus,
+.stonic-settings-content :is(input, select, textarea):focus {
+  border-color: #6ee7b766;
+  box-shadow: 0 0 0 3px #6ee7b710;
+}
+
+.stonic-settings-content [class*="text-cyan"] {
+  color: var(--settings-accent) !important;
+}
+
+.stonic-settings-content [class*="border-cyan"] {
+  border-color: #6ee7b766 !important;
+}
+
+.stonic-settings-content [class*="bg-cyan-300/"] {
+  background-color: #6ee7b71a !important;
+}
+
+.stonic-settings-content [class*="bg-cyan-400"]:not([class*="bg-cyan-400/"]) {
+  background-color: var(--settings-accent) !important;
+}
+
+.stonic-settings-content [class*="accent-cyan"] {
+  accent-color: var(--settings-accent) !important;
+}
+
+.stonic-settings-content :is(a, summary) {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.vb-scope .vb-panel {
+  color: var(--settings-body, #d7dbe0);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.vb-scope .vb-panel h2 {
+  color: var(--settings-heading, #f1f3f5);
+  font: 600 22px/1.3 Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.35px;
+}
+
+.vb-scope .vb-panel :is(h3, h4) {
+  color: var(--settings-heading, #f1f3f5);
+  font: 600 15px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.vb-scope .vb-panel p:not([role="alert"]),
+.vb-scope .vb-panel label {
+  color: var(--settings-muted, #a7aeb8);
+  font: 400 13px/1.6 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.vb-scope .vb-panel label {
+  color: #c9ced5;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.vb-scope .vb-panel :is(input, select, textarea) {
+  font: 400 14px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.vb-scope .vb-panel button {
+  font: 600 13px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.vb-scope .vb-panel [class*="text-cyan"] {
+  color: var(--settings-accent, #6ee7b7) !important;
+}
+
+.vb-scope .vb-panel [class*="border-cyan"] {
+  border-color: #6ee7b766 !important;
+}
+
+.vb-scope .vb-panel [class*="accent-cyan"] {
+  accent-color: var(--settings-accent, #6ee7b7) !important;
+}
+
+body.original-settings-inline #workspace-dialog.feature-dialog #dialog-body h3,
+body.original-settings-inline #workspace-dialog.feature-dialog #dialog-body h4 {
+  color: var(--settings-heading);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body.original-settings-inline #workspace-dialog.feature-dialog #dialog-body h3 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.45px;
+}
+
+body.original-settings-inline #workspace-dialog.feature-dialog #dialog-body h4 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+body.original-settings-inline #workspace-dialog.feature-dialog .settings-eyebrow {
+  color: var(--settings-accent);
+  font: 700 10px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 1.8px;
+}
+
+body.original-settings-inline #workspace-dialog.feature-dialog .feature-muted,
+body.original-settings-inline #workspace-dialog.feature-dialog #dialog-body p:not(.feature-error):not(.feature-success):not([role="alert"]):not([role="status"]) {
+  color: var(--settings-muted);
+  font: 400 13px/1.6 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body.original-settings-inline #workspace-dialog.feature-dialog #dialog-body label {
+  color: #c9ced5;
+  font: 500 12px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body.original-settings-inline #workspace-dialog.feature-dialog .feature-content button,
+body.original-settings-inline #workspace-dialog.feature-dialog .feature-content :is(input, select, textarea):focus {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body.original-settings-inline #workspace-dialog.feature-dialog .feature-content button {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+body.original-settings-inline #workspace-dialog.feature-dialog .feature-content :is(input, select, textarea):focus {
+  border-color: #6ee7b766;
+  box-shadow: 0 0 0 3px #6ee7b710;
+}
+
+@media (max-width: 600px) {
+  .feature-dialog .feature-content h3,
+  .stonic-settings-content h3,
+  body.original-settings-inline #workspace-dialog.feature-dialog #dialog-body h3 {
+    font-size: 22px;
+  }
+}

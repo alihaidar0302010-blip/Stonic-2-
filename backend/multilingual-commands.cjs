@@ -25,7 +25,7 @@ function canonicalMultilingual(text){
  if(/^(?:ise parho|isko parho|اسے پڑھو|اس کو پڑھو|इसे पढ़ो|इसको पढ़ो)$/iu.test(clean))return'Read it';
  if(/^(?:ise kholo|isko kholo|اسے کھولو|اس کو کھولو|इसे खोलो|इसको खोलो)$/iu.test(clean))return'Open it';
  if((m=clean.match(/^(?:yaad rakho|یاد رکھو|याद रखो)(?:\s+(?:ke|کہ|कि))?\s+([\s\S]+)$/iu)))return'Remember that '+m[1];
- if((m=clean.match(/^(?:open karo|kholo|کھولو|खोलो)\s+(.+)$/iu))||(m=clean.match(/^(.+?)\s+(?:open karo|khol do|kholo|کھولو|کھول دو|खोलो|खोल दो)$/iu))){const aliases={'یوٹیوب':'YouTube','यूट्यूब':'YouTube','گوگل':'Google','गूगल':'Google','سیٹنگز':'settings','سیٹنگ':'settings','सेटिंग्स':'settings','सेटिंग':'settings','ریویو':'review','रिव्यू':'review','گوڈ آئی':'God Eye','गॉड आई':'God Eye'};return'Open '+(aliases[m[1].toLowerCase()]||m[1]);}
+ if((m=clean.match(/^(?:open karo|kholo|کھولو|खोलो)\s+(.+)$/iu))||(m=clean.match(/^(.+?)\s+(?:open karo|khol do|kholo|کھولو|کھول دو|खोलो|खोल दो)$/iu))){const aliases={'یوٹیوب':'YouTube','यूट्यूब':'YouTube','گوگل':'Google','गूगल':'Google','سیٹنگز':'settings','سیٹنگ':'settings','सेटिंग्स':'settings','सेटिंग':'settings','ریویو':'review','रिव्यू':'review'};return'Open '+(aliases[m[1].toLowerCase()]||m[1]);}
  if((m=clean.match(/^(?:parho|پڑھو|पढ़ो)\s+(["“][^"”\r\n]+["”])$/iu))||(m=clean.match(/^(["“][^"”\r\n]+["”])\s+(?:parho|پڑھو|पढ़ो)$/iu)))return'Read '+m[1];
  if((m=clean.match(/^(?:youtube|یوٹیوب|यूट्यूब)\s+(?:par|پر|पर)\s+(.+?)\s+(?:search karo|talash karo|تلاش کرو|سرچ کرو|खोजो|सर्च करो)$/iu)))return'Search YouTube for '+m[1];
  return text;
