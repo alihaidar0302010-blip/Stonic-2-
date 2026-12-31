@@ -6,7 +6,7 @@
   const doc=targetFrame?.contentDocument;if(!doc)return null;
   let nav=doc.querySelector('.stonic-settings-nav');
   if(!nav){const ai=[...doc.querySelectorAll('button')].find(button=>button.textContent.trim()==='AI Engine');const candidate=ai?.parentElement;if(!candidate||![...candidate.querySelectorAll('button')].some(button=>button.textContent.trim()==='Profile'))return null;nav=candidate;nav.classList.add('stonic-settings-nav');}
-  for(const button of nav.querySelectorAll(':scope > button')){button.classList.add('settings-nav-entry');if(button.textContent.trim()==='Support')button.remove();}
+  for(const button of nav.querySelectorAll(':scope > button')){button.classList.add('settings-nav-entry');if(['Support','Subscription'].includes(button.textContent.trim()))button.remove();}
   return nav;
  }
  function close(){settingsWatchers.get(frame)?.();settingsWatchers.delete(frame);if(frame)frame.src='about:blank';dialog?.close();dialog?.remove();frame=null;dialog=null;activeScreen='';settingsSearchText='';}
@@ -109,7 +109,7 @@
   }
   if(event.data?.type==='stonic-original-advanced'){
    const section=({smart:'ai-brain',voice:'voice-engine'})[event.data.section]||event.data.section;
-   if(!['ai-brain','remote','voice-engine','hermes','health','wake','lock','camera','agents','guide','characters','awareness','memory','visuals','desktop','integrations','profile','subscription'].includes(section))return;
+   if(!['ai-brain','remote','voice-engine','hermes','health','wake','lock','camera','agents','guide','characters','awareness','memory','visuals','desktop','integrations','profile'].includes(section))return;
    const settingsFrame=event.source===workspaceFrame?.contentWindow&&workspaceFrame?.contentDocument?.querySelector('.stonic-settings-nav')?workspaceFrame:activeScreen==='settings'&&event.source===frame?.contentWindow?frame:null;
    if(settingsFrame){const host=inlineSettingsHost(settingsFrame);if(!host){toast('Could not find the Settings content panel. Close and reopen Settings, then try again.');return;}void stonicFeatures.renderInline(section,host);return;}
    close();void stonicFeatures.open(section);

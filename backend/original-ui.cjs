@@ -18,7 +18,7 @@ function createOriginalUi(root){
   // Keep the original satellite map in a browser-compatible local iframe.
   source=replaceOnce(source,'document[Y(495)]("webview")','window.__originalBridge.satelliteView()');
   source=replaceOnce(source,'document[W(504)]("webview")','window.__originalBridge.townView()');
-  source=replaceOnce(source,'async function $v({showDetails:x}={}){const t=If;','async function $v({showDetails:x}={}){window.__originalBridge.screen("settings","subscription");return;const t=If;');
+  source=replaceOnce(source,'async function $v({showDetails:x}={}){const t=If;','async function $v({showDetails:x}={}){window.__originalBridge.screen("settings","profile");return;const t=If;');
   source=replaceOnce(source,'const a=$A,[s,c]=p.useState(!1),[r,o]=p.useState("")','const a=$A,[s,c]=p.useState(!1),[r,o]=p.useState(window.__originalBridge.data.profile.name||"Local profile")');
   source=replaceOnce(source,'className:a(338),children:a(382)','className:a(338),children:"Local profile"');
   source=replaceOnce(source,'onClick:F,className:a(345)','onClick:()=>window.__originalBridge.screen("settings","engine"),className:a(345)');
@@ -43,7 +43,7 @@ function createOriginalUi(root){
   // Preview mode is already supplied by the original. Finish its local questions at our setup handoff.
   source=replaceOnce(source,'onDone:()=>L(W(n?249:241))','onDone:()=>de()');
   source=replaceOnce(source,'onComplete(te.current[We(257)],"",mge(te[We(217)][We(275)]))','onComplete(te.current[We(257)],"",mge(te[We(217)][We(275)]),te.current[We(223)])');
-  source=replaceOnce(source,'l.jsx(u4e,{email:v,balance:m,openExternalLink:re,playClick:Ge,onRefreshBalance:()=>{const ue=d;b(null),wI(Ce)[ue(245)](b)}})','l.jsx("div",{className:"space-y-6",children:l.jsx("p",{className:"text-white/60",children:"Stonic Cloud subscriptions belong to the original service. This workspace uses your own Gemini API key and ElevenLabs voice key."})})');
+  source=replaceOnce(source,'l.jsx(u4e,{email:v,balance:m,openExternalLink:re,playClick:Ge,onRefreshBalance:()=>{const ue=d;b(null),wI(Ce)[ue(245)](b)}})','l.jsx("div",{className:"space-y-6",children:l.jsx("p",{className:"text-white/60",children:"Manage your local profile and AI connections in Settings."})})');
   const entry='const CK=wse();sie.createRoot(document[zm(406)](zm(412)))[zm(409)](CK===zm(408)?l.jsx(JCe,{}):CK===zm(417)?l.jsx(tSe,{}):l.jsx(WCe,{}));';
   source=replaceOnce(source,entry,`
 await window.__originalBridge.ready;
